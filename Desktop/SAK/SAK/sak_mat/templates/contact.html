@@ -1,0 +1,652 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}संपर्क - सोमवंशी आर्य क्षत्रिय समाज{% endblock %}
+
+{% block page_css %}
+<style>
+    /* Contact Page Specific Styles */
+    .contact-page {
+        min-height: 100vh;
+        padding: 100px 20px 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    .contact-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .page-title {
+        font-family: 'Shivaji01', 'Noto Sans Devanagari', serif;
+        color: var(--maroon);
+        font-size: 42px;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .page-title::after {
+        content: '❤';
+        position: absolute;
+        right: -35px;
+        top: 0;
+        color: var(--primary-red);
+        font-size: 30px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    .page-subtitle {
+        font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+        color: #702459;
+        font-size: 18px;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .contact-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    /* Contact Form */
+    .contact-form-section {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(198, 48, 48, 0.1);
+        border: 1px solid var(--rose);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-form-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--maroon), var(--gold));
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-header h2 {
+        color: var(--maroon);
+        font-family: 'Shivaji01', serif;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        color: #666;
+        font-size: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--maroon);
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 500;
+    }
+
+    .form-input, .form-textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 15px;
+        transition: all 0.3s;
+        background: white;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+    }
+
+    .form-input {
+        height: 50px;
+    }
+
+    .form-textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--maroon), var(--primary-red));
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(112, 36, 89, 0.3);
+    }
+
+    .submit-btn::after {
+        content: '❤';
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+    }
+
+    /* Contact Info Cards */
+    .contact-info-section {
+        display: grid;
+        gap: 20px;
+    }
+
+    .contact-card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(198, 48, 48, 0.1);
+        border: 1px solid var(--rose);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(198, 48, 48, 0.2);
+    }
+
+    .contact-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--maroon), var(--gold));
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--rose), #fbb6ce);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--maroon);
+        font-size: 22px;
+    }
+
+    .card-title {
+        font-family: 'Shivaji01', serif;
+        color: var(--maroon);
+        font-size: 22px;
+        margin: 0;
+    }
+
+    .card-content {
+        color: #4a5568;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    .card-content a {
+        color: var(--primary-red);
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .card-content a:hover {
+        color: var(--maroon);
+        text-decoration: underline;
+    }
+
+    /* Map Section */
+    .map-section {
+        margin-top: 60px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--rose);
+    }
+
+    .map-container {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #fbb6ce, #fed7e2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--maroon);
+        font-family: 'Shivaji01', serif;
+        font-size: 20px;
+        position: relative;
+    }
+
+    .map-placeholder {
+        text-align: center;
+    }
+
+    .map-placeholder i {
+        font-size: 60px;
+        margin-bottom: 20px;
+        display: block;
+        color: var(--maroon);
+    }
+
+    /* Success Stories Banner */
+    .success-stories {
+        background: linear-gradient(135deg, var(--maroon), var(--primary-red));
+        padding: 60px 20px;
+        text-align: center;
+        margin-top: 80px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .success-stories::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=10');
+        background-size: cover;
+        opacity: 0.2;
+    }
+
+    .stories-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .stories-title {
+        color: white;
+        font-family: 'Shivaji01', serif;
+        font-size: 36px;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .stories-text {
+        color: var(--light-gold);
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .stories-btn {
+        display: inline-block;
+        padding: 15px 40px;
+        background: white;
+        color: var(--maroon);
+        border-radius: 30px;
+        text-decoration: none;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    .stories-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .contact-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .page-title {
+            font-size: 36px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-page {
+            padding: 80px 15px 40px;
+        }
+        
+        .contact-form-section,
+        .contact-card {
+            padding: 25px;
+        }
+        
+        .page-title {
+            font-size: 30px;
+        }
+        
+        .stories-title {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .contact-page {
+            padding: 70px 10px 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 24px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+        }
+    }
+
+    /* Decorative hearts */
+    .floating-heart {
+        position: absolute;
+        color: var(--rose);
+        font-size: 24px;
+        opacity: 0.6;
+        animation: floatHearts 3s infinite ease-in-out;
+        z-index: 0;
+    }
+
+    .heart-1 { top: 10%; left: 5%; animation-delay: 0s; }
+    .heart-2 { top: 20%; right: 10%; animation-delay: 0.5s; }
+    .heart-3 { bottom: 30%; left: 15%; animation-delay: 1s; }
+    .heart-4 { bottom: 20%; right: 5%; animation-delay: 1.5s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+    <div class="contact-background"></div>
+    
+    <!-- Floating decorative hearts -->
+    <div class="floating-heart heart-1">❤</div>
+    <div class="floating-heart heart-2">❤</div>
+    <div class="floating-heart heart-3">❤</div>
+    <div class="floating-heart heart-4">❤</div>
+    
+    <div class="contact-container">
+        <div class="page-header">
+            <h1 class="page-title">आमच्याशी संपर्क साधा</h1>
+            <p class="page-subtitle">आपली प्रेमकथा सुरू करण्यासाठी आम्ही इथेच आहोत. कोणतीही क्वेरी, सुचना किंवा मदतीसाठी आमच्याशी संपर्क साधा.</p>
+        </div>
+        
+        <div class="contact-content">
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <div class="form-header">
+                    <h2>संदेश पाठवा</h2>
+                    <p>आपला संदेश आम्हाला पाठवा, आम्ही २४ तासात प्रतिसाद देऊ</p>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">आपले नाव *</label>
+                        <input type="text" id="name" class="form-input" placeholder="आपले पूर्ण नाव" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">ईमेल पत्ता *</label>
+                        <input type="email" id="email" class="form-input" placeholder="आपला ईमेल पत्ता" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">मोबाईल नंबर</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="आपला मोबाईल नंबर">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">विषय *</label>
+                        <input type="text" id="subject" class="form-input" placeholder="संदेशाचा विषय" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">संदेश *</label>
+                        <textarea id="message" class="form-textarea" placeholder="आपला संदेश येथे लिहा..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">संदेश पाठवा</button>
+                </form>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info-section">
+                <!-- Address Card -->
+                <div class="contact-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="card-title">आमचा पत्ता</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>सोमवंशी आर्य क्षत्रिय भवन<br>
+                        प्रेमनगर, शनिवार पेठ<br>
+                        पुणे, महाराष्ट्र - ४११०३०</p>
+                    </div>
+                </div>
+                
+                <!-- Phone Card -->
+                <div class="contact-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="card-title">फोन नंबर</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>मुख्य कार्यालय:</strong> +९१ २० २५६७ ८९०१<br>
+                        <strong>विवाह मार्गदर्शन:</strong> +९१ ९८७६५ ४३२१०<br>
+                        <strong>आपत्कालीन:</strong> +९१ ९०८९० ७६५४३</p>
+                        <p style="margin-top: 10px; color: var(--maroon);">
+                            <i class="fas fa-clock"></i> सोम - शनि: सकाळी ९ - संध्याकाळी ६
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Email Card -->
+                <div class="contact-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="card-title">ईमेल पत्ते</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>सामान्य क्वेरी:</strong><br>
+                        <a href="mailto:info@somavanshi.com">info@somavanshi.com</a></p>
+                        
+                        <p><strong>विवाह मार्गदर्शन:</strong><br>
+                        <a href="mailto:matrimony@somavanshi.com">matrimony@somavanshi.com</a></p>
+                        
+                        <p><strong>सदस्यता:</strong><br>
+                        <a href="mailto:membership@somavanshi.com">membership@somavanshi.com</a></p>
+                    </div>
+                </div>
+                
+                <!-- Social Media Card -->
+                <div class="contact-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h3 class="card-title">सोशल मीडिया</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>आमच्याशी जोडून रहा:</p>
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
+                            <a href="#" class="social-icon" style="background: #4267B2; color: white;">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" style="background: #E1306C; color: white;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon" style="background: #1DA1F2; color: white;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" style="background: #25D366; color: white;">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map Section -->
+        <div class="map-section">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-heart"></i>
+                    <div>आमचे कार्यालय पुणे येथे आहे</div>
+                    <div style="font-size: 14px; margin-top: 10px;">(वास्तविक ठिकाणासाठी संपर्क करा)</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success Stories Banner -->
+        <div class="success-stories">
+            <div class="stories-content">
+                <h2 class="stories-title">यशस्वी प्रेमकथा</h2>
+                <p class="stories-text">आमच्या माध्यमातून ५००+ जोडप्यांनी आपल्या जीवनाचे सर्वोत्तम भागीदार शोधले आहेत. 
+                आपली प्रेमकथा लिहिण्यासाठी आमच्याशी जोडून रहा.</p>
+                <a href="/success-stories/" class="stories-btn">यशस्वी जोड्या पहा ❤</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Contact form submission
+        const contactForm = document.querySelector('.contact-form');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulate form submission
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Show success message
+                showToast('आपला संदेश यशस्वीरित्या पाठवला गेला! आम्ही लवकरच आपल्याशी संपर्क साधू.', 'success');
+                
+                // Reset form
+                contactForm.reset();
+            });
+        }
+        
+        // Toast function
+        function showToast(message, type) {
+            if (typeof showCustomToast === 'function') {
+                showCustomToast(message, type);
+            } else {
+                // Fallback toast
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    background: ${type === 'success' ? '#38a169' : '#e53e3e'};
+                    color: white;
+                    border-radius: 8px;
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+        }
+        
+        // Add CSS for fallback toast animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

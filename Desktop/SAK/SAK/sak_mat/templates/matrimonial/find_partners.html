@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}जोडीदार शोधा - सोमवंशी आर्य क्षत्रिय समाज{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/matrimonial.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="matrimonial-container">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar">
+        <h2 class="filter-header">शोध फिल्टर्स</h2>
+        
+        <!-- Recently Joined -->
+        <div class="filter-section">
+            <div class="filter-section-header" onclick="toggleSection(this)">
+                <span>अलिकडील सामील</span>
+                <span>▼</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-option">
+                    <input type="radio" id="recent-day" name="recently-joined">
+                    <label for="recent-day">एक दिवसात (७६)<span class="filter-count">७६</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="radio" id="recent-week" name="recently-joined">
+                    <label for="recent-week">एक आठवड्यात (२७०)<span class="filter-count">२७०</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="radio" id="recent-month" name="recently-joined">
+                    <label for="recent-month">एक महिन्यात (५००+)<span class="filter-count">५००+</span></label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Annual Income -->
+<!-- Annual Income Section - Simplified -->
+<div class="filter-section">
+    <div class="filter-section-header" onclick="toggleSection(this)">
+        <span>वार्षिक उत्पन्न</span>
+        <span>▼</span>
+    </div>
+    <div class="filter-section-content">
+        <div class="filter-option">
+            <input type="checkbox" id="income-1">
+            <label for="income-1">₹ २ लाख पर्यंत<span class="filter-count">(२०००+)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-2">
+            <label for="income-2">₹ १ लाख ते २ लाख<span class="filter-count">(३८५)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-3">
+            <label for="income-3">₹ २ लाख ते ४ लाख<span class="filter-count">(१०००+)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-4">
+            <label for="income-4">₹ ४ लाख ते ७ लाख<span class="filter-count">(४४६)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-5">
+            <label for="income-5">₹ ७ लाख ते १० लाख<span class="filter-count">(२५८)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-6">
+            <label for="income-6">₹ १० लाख ते १५ लाख<span class="filter-count">(१३३)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-7">
+            <label for="income-7">₹ १५ लाख ते २० लाख<span class="filter-count">(३८)</span></label>
+        </div>
+        <div class="filter-option">
+            <input type="checkbox" id="income-8">
+            <label for="income-8">₹ २० लाख पेक्षा जास्त<span class="filter-count">(१५)</span></label>
+        </div>
+    </div>
+</div>
+        
+        <!-- Marital Status -->
+        <div class="filter-section">
+            <div class="filter-section-header" onclick="toggleSection(this)">
+                <span>वैवाहिक स्थिती</span>
+                <span>▼</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-option">
+                    <input type="checkbox" id="status-unmarried">
+                    <label for="status-unmarried">अविवाहित<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="status-divorced">
+                    <label for="status-divorced">डिवोर्स<span class="filter-count">(२०६)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="status-widowed">
+                    <label for="status-widowed">विधवा/विधुर<span class="filter-count">(३५)</span></label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Country Living In -->
+        <div class="filter-section">
+            <div class="filter-section-header" onclick="toggleSection(this)">
+                <span>वास्तव्याचे देश</span>
+                <span>▼</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-option">
+                    <input type="checkbox" id="open-country" checked>
+                    <label for="open-country">सर्व देश<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="country-india">
+                    <label for="country-india">भारत<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="country-usa">
+                    <label for="country-usa">अमेरिका<span class="filter-count">(३)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="country-canada">
+                    <label for="country-canada">कॅनडा<span class="filter-count">(१)</span></label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- State Living In -->
+        <div class="filter-section">
+            <div class="filter-section-header" onclick="toggleSection(this)">
+                <span>वास्तव्याचे राज्य</span>
+                <span>▼</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-option">
+                    <input type="checkbox" id="open-state">
+                    <label for="open-state">सर्व राज्ये<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="state-maharashtra" checked>
+                    <label for="state-maharashtra">महाराष्ट्र<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="state-karnataka">
+                    <label for="state-karnataka">कर्नाटक<span class="filter-count">(२४१)</span></label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Education Level -->
+        <div class="filter-section">
+            <div class="filter-section-header" onclick="toggleSection(this)">
+                <span>शैक्षणिक पात्रता</span>
+                <span>▼</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-option">
+                    <input type="checkbox" id="edu-bachelor">
+                    <label for="edu-bachelor">बॅचलर<span class="filter-count">(५०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="edu-master">
+                    <label for="edu-master">मास्टर<span class="filter-count">(२०००+)</span></label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="edu-diploma">
+                    <label for="edu-diploma">डिप्लोमा<span class="filter-count">(२३५)</span></label>
+                </div>
+            </div>
+        </div>
+        
+        <button class="apply-filters-btn">फिल्टर्स लागू करा</button>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">योग्य जोडीदार शोधा</h1>
+            <p class="page-subtitle">सोमवंशी आर्य क्षत्रिय समाजातील योग्य वधू/वर शोधा</p>
+        </div>
+        
+        <!-- Profile Cards -->
+        <div class="profile-cards-grid">
+            <!-- Profile Card 1 -->
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img src="https://via.placeholder.com/300x200/fff9f0/b22222?text=वर+प्रोफाईल" alt="वर प्रोफाईल">
+                </div>
+                <div class="profile-details">
+                    <h3 class="profile-name">राजेश सोमवंशी</h3>
+                    <div class="profile-id">ID: SMV-2024-001</div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-icon">👨</span>
+                            <span>वय: २८ वर्षे</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💼</span>
+                            <span>IT व्यवसायी</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span>पुणे, महाराष्ट्र</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💰</span>
+                            <span>उत्पन्न: ₹ १५ लाख/वर्ष</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="action-btn view-profile-btn">प्रोफाईल पहा</button>
+                        <button class="action-btn express-interest-btn">रुची दर्शवा</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 2 -->
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img src="https://via.placeholder.com/300x200/fff9f0/b22222?text=वधू+प्रोफाईल" alt="वधू प्रोफाईल">
+                </div>
+                <div class="profile-details">
+                    <h3 class="profile-name">प्रीती सोमवंशी</h3>
+                    <div class="profile-id">ID: SMV-2024-002</div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-icon">👩</span>
+                            <span>वय: २५ वर्षे</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💼</span>
+                            <span>डॉक्टर</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span>मुंबई, महाराष्ट्र</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💰</span>
+                            <span>उत्पन्न: ₹ १२ लाख/वर्ष</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="action-btn view-profile-btn">प्रोफाईल पहा</button>
+                        <button class="action-btn express-interest-btn">रुची दर्शवा</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 3 -->
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img src="https://via.placeholder.com/300x200/fff9f0/b22222?text=वर+प्रोफाईल" alt="वर प्रोफाईल">
+                </div>
+                <div class="profile-details">
+                    <h3 class="profile-name">संजय सोमवंशी</h3>
+                    <div class="profile-id">ID: SMV-2024-003</div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-icon">👨</span>
+                            <span>वय: ३२ वर्षे</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💼</span>
+                            <span>व्यवसाय</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span>कोल्हापूर, महाराष्ट्र</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💰</span>
+                            <span>उत्पन्न: ₹ २५ लाख/वर्ष</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="action-btn view-profile-btn">प्रोफाईल पहा</button>
+                        <button class="action-btn express-interest-btn">रुची दर्शवा</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 4 -->
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img src="https://via.placeholder.com/300x200/fff9f0/b22222?text=वधू+प्रोफाईल" alt="वधू प्रोफाईल">
+                </div>
+                <div class="profile-details">
+                    <h3 class="profile-name">स्मिता सोमवंशी</h3>
+                    <div class="profile-id">ID: SMV-2024-004</div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-icon">👩</span>
+                            <span>वय: २६ वर्षे</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💼</span>
+                            <span>शिक्षिका</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span>नाशिक, महाराष्ट्र</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💰</span>
+                            <span>उत्पन्न: ₹ ८ लाख/वर्ष</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="action-btn view-profile-btn">प्रोफाईल पहा</button>
+                        <button class="action-btn express-interest-btn">रुची दर्शवा</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- More profile cards can be added dynamically -->
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+// Toggle filter sections
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('span:last-child');
+    
+    if (content.style.display === 'block') {
+        content.style.display = 'none';
+        arrow.textContent = '▼';
+    } else {
+        content.style.display = 'block';
+        arrow.textContent = '▲';
+    }
+}
+
+// Initialize all sections as open
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.filter-section-content');
+    sections.forEach(section => {
+        section.style.display = 'block';
+    });
+    
+    // Add click handlers for filter buttons
+    document.querySelectorAll('.view-profile-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            showToast('प्रोफाईल उघडली जात आहे...', 'info');
+        });
+    });
+    
+    document.querySelectorAll('.express-interest-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            showToast('तुमची रुची यशस्वीरित्या पाठवली!', 'success');
+        });
+    });
+    
+    // Apply filters button
+    document.querySelector('.apply-filters-btn').addEventListener('click', function() {
+        showToast('फिल्टर्स यशस्वीरित्या लागू केले!', 'success');
+    });
+});
+
+// Toast function (already available via toast.js)
+function showToast(message, type) {
+    if (typeof showCustomToast === 'function') {
+        showCustomToast(message, type);
+    } else {
+        // Fallback if toast.js is not loaded
+        alert(message);
+    }
+}
+</script>
+{% endblock %}

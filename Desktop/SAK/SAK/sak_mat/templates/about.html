@@ -1,0 +1,992 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}आमच्याबद्दल - सोमवंशी आर्य क्षत्रिय समाज{% endblock %}
+
+{% block page_css %}
+<style>
+    /* About Page Specific Styles */
+    .about-page {
+        min-height: 100vh;
+        padding: 100px 0 60px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fffaf0 0%, #fff5f5 100%);
+    }
+
+    /* Hero Section */
+    .about-hero {
+        position: relative;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 60px;
+        overflow: hidden;
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.9;
+        filter: brightness(0.9);
+    }
+
+    .hero-background::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(112, 36, 89, 0.7), rgba(198, 48, 48, 0.5));
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .hero-title {
+        font-family: 'Shivaji01', serif;
+        color: white;
+        font-size: 48px;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        color: #f6ad55;
+        font-size: 20px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Traditional Design Elements */
+    .traditional-border {
+        border: 2px solid #f6ad55;
+        border-radius: 10px;
+        padding: 3px;
+        position: relative;
+    }
+
+    .traditional-border::before {
+        content: '🪷';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 0 10px;
+        color: #c53030;
+        font-size: 20px;
+    }
+
+    .maharashtrian-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c53030' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Content Sections */
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        font-family: 'Shivaji01', serif;
+        color: #702459;
+        font-size: 36px;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(to right, #f6ad55, #c53030);
+    }
+
+    .section-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        color: #666;
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* About Intro */
+    .about-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 80px;
+        align-items: center;
+    }
+
+    .about-image {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        height: 400px;
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .about-image:hover img {
+        transform: scale(1.05);
+    }
+
+    .about-text {
+        font-family: 'Shivaji02', sans-serif;
+        color: #444;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+
+    .about-text h3 {
+        color: #702459;
+        font-family: 'Shivaji01', serif;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    /* Mission Vision */
+    .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 80px;
+    }
+
+    .mission-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(198, 48, 48, 0.1);
+        border: 1px solid #fed7e2;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .mission-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(198, 48, 48, 0.2);
+    }
+
+    .mission-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        background: linear-gradient(135deg, #f6ad55, #fbbf24);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 32px;
+    }
+
+    .mission-card h3 {
+        color: #702459;
+        font-family: 'Shivaji01', serif;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .mission-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* Services Section */
+    .services-section {
+        margin-bottom: 80px;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        border: 1px solid #fed7e2;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(198, 48, 48, 0.2);
+    }
+
+    .service-image {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .service-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-image img {
+        transform: scale(1.1);
+    }
+
+    .service-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #f6ad55, #fbbf24);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .service-content {
+        padding: 30px;
+    }
+
+    .service-content h3 {
+        color: #702459;
+        font-family: 'Shivaji01', serif;
+        font-size: 24px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .service-content h3 i {
+        color: #f6ad55;
+    }
+
+    .service-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .service-features li {
+        padding: 8px 0;
+        color: #555;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .service-features li i {
+        color: #f6ad55;
+    }
+
+    .service-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #702459, #c53030);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .service-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(112, 36, 89, 0.3);
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+        margin-bottom: 80px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 50px;
+    }
+
+    .gallery-item {
+        border-radius: 10px;
+        overflow: hidden;
+        height: 250px;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(112, 36, 89, 0.8));
+        color: white;
+        padding: 20px;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        transform: translateY(0);
+    }
+
+    /* Statistics */
+    .stats-section {
+        background: linear-gradient(135deg, #702459, #c53030);
+        padding: 60px 20px;
+        border-radius: 20px;
+        margin-bottom: 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stats-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=20');
+        background-size: cover;
+        opacity: 0.1;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .stat-item {
+        color: white;
+    }
+
+    .stat-number {
+        font-family: 'Shivaji01', serif;
+        font-size: 48px;
+        margin-bottom: 10px;
+        color: #f6ad55;
+    }
+
+    .stat-label {
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 18px;
+        opacity: 0.9;
+    }
+
+    /* Team Section */
+    .team-section {
+        margin-bottom: 80px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+
+    .team-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border: 1px solid #fed7e2;
+        transition: all 0.3s;
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(198, 48, 48, 0.2);
+    }
+
+    .team-avatar {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid #f6ad55;
+    }
+
+    .team-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .team-name {
+        color: #702459;
+        font-family: 'Shivaji01', serif;
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .team-role {
+        color: #f6ad55;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .team-bio {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #fffaf0, #fed7e2);
+        border-radius: 20px;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '❤';
+        position: absolute;
+        font-size: 300px;
+        opacity: 0.05;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .cta-title {
+        color: #702459;
+        font-family: 'Shivaji01', serif;
+        font-size: 36px;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta-text {
+        color: #666;
+        font-size: 18px;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .about-intro {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .about-image {
+            height: 300px;
+        }
+
+        .hero-title {
+            font-size: 36px;
+        }
+
+        .section-title {
+            font-size: 30px;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-hero {
+            height: 300px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+        }
+
+        .mission-vision {
+            grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gallery-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-page {
+            padding: 80px 0 40px;
+        }
+
+        .hero-title {
+            font-size: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+        }
+
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mission-card {
+            padding: 25px;
+        }
+
+        .service-content {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-page maharashtrian-pattern">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">सोमवंशी आर्य क्षत्रिय समाज</h1>
+            <p class="hero-subtitle">परंपरा, विश्वास आणि सुखी संसाराचे सेतूबंध</p>
+        </div>
+    </section>
+
+    <div class="about-container">
+        <!-- About Intro -->
+        <section class="about-intro">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Maharashtrian Wedding">
+            </div>
+            <div class="about-text">
+                <h3>आमची परंपरा, आमची ओळख</h3>
+                <p>सोमवंशी आर्य क्षत्रिय समाज हा एक प्राचीन आणि गौरवशाली वंश आहे. शेकडो वर्षांपासून चालत आलेल्या आमच्या संस्कृती, परंपरा आणि मूल्यांना जपत आम्ही आधुनिक काळातही आपले अस्तित्व टिकवून आहे.</p>
+                <p>आमचे उद्दीष्ट आहे की आमच्या समाजातील प्रत्येक व्यक्तीला त्यांच्या संस्कृतीचा आदर करणारा, मूल्यांवर विश्वास ठेवणारा आणि जीवनाच्या प्रत्येक टप्प्यावर साथ देणारा जोडीदार मिळावा.</p>
+                <p>आम्ही फक्त विवाह जोडणीच करत नाही तर संपूर्ण कुटुंबाची सुखसमृद्धी सुनिश्चित करतो.</p>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="section-header">
+            <h2 class="section-title">आमचे ध्येय आणि उद्दिष्ट</h2>
+            <p class="section-subtitle">एक सुखी कुटुंब हाच आमचा उद्देश</p>
+        </section>
+
+        <div class="mission-vision">
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>आमचे ध्येय</h3>
+                <p>सोमवंशी समाजातील प्रत्येक युवक-युवतीला त्यांच्या संस्कृती आणि मूल्यांशी सुसंगत जोडीदार उपलब्ध करून देणे. स्वच्छ संसार आणि सुखी कुटुंब निर्माण करण्यासाठी मार्गदर्शन करणे.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3>आमची भूमिका</h3>
+                <p>विवाहपूर्व तयारीपासून ते विवाहोत्तर सल्लामसलतपर्यंत संपूर्ण मार्गदर्शन करणे. परंपरेशी जोडून ठेवत आधुनिक दृष्टिकोनातून सेवा पुरवणे.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>आमचा समाज</h3>
+                <p>एकत्रितपणे वाढणारा, एकमेकांसाठी उभा असलेला आणि परंपरांना जिवंत ठेवणारा समुदाय तयार करणे. पिढ्यान्पिढ्या आमचे बंध मजबूत करणे.</p>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section class="services-section">
+            <div class="section-header">
+                <h2 class="section-title">आमच्या सेवा</h2>
+                <p class="section-subtitle">संपूर्ण विवाह प्रक्रियेसाठी एकाच ठिकाणी सर्व सेवा</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Matrimonial Service -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Matrimonial Service">
+                        <div class="service-badge">विशेष सेवा</div>
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-ring"></i> विवाह जोडणी सेवा</h3>
+                        <p>सोमवंशी समाजातील योग्य जोडीदार शोधण्याची अगदी सोपी आणि विश्वासार्ह पद्धत. आमचे विशेष वैशिष्ट्य:</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> प्रमाणित प्रोफाईल तपासणी</li>
+                            <li><i class="fas fa-check-circle"></i> कुंडली मिलान सेवा</li>
+                            <li><i class="fas fa-check-circle"></i> पारिवारिक पार्श्वभूमी तपासणी</li>
+                            <li><i class="fas fa-check-circle"></i> सुरक्षित संवाद प्रणाली</li>
+                            <li><i class="fas fa-check-circle"></i> वैयक्तिक मार्गदर्शन</li>
+                        </ul>
+                        <a href="/matrimonial/" class="service-btn">जोडीदार शोधा</a>
+                    </div>
+                </div>
+
+                <!-- Wedding Management -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1520854221256-17463ccb8b9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Wedding Management">
+                        <div class="service-badge">परंपरागत</div>
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-mandalorian"></i> विवाह व्यवस्थापन</h3>
+                        <p>परंपरागत महाराष्ट्रियन विवाह पद्धतीने संपूर्ण विवाहाचे व्यवस्थापन. आमच्या सेवेत समाविष्ट:</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> परंपरागत विधी व्यवस्थापन</li>
+                            <li><i class="fas fa-check-circle"></i> पंडित-पुरोहित व्यवस्था</li>
+                            <li><i class="fas fa-check-circle"></i> सांस्कृतिक कार्यक्रम आयोजन</li>
+                            <li><i class="fas fa-check-circle"></i> वैदिक मंत्रोच्चार सेवा</li>
+                            <li><i class="fas fa-check-circle"></i> सोमवंशी विशेष संस्कार</li>
+                        </ul>
+                        <a href="/events/" class="service-btn">विवाह आयोजन</a>
+                    </div>
+                </div>
+
+                <!-- Event Management -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Event Management">
+                        <div class="service-badge">सामाजिक</div>
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-calendar-star"></i> कार्यक्रम व्यवस्थापन</h3>
+                        <p>समाजातील सर्व सामाजिक आणि सांस्कृतिक कार्यक्रमांचे व्यवस्थापन. आम्ही आयोजित करतो:</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> सामूहिक विवाह समारंभ</li>
+                            <li><i class="fas fa-check-circle"></i> सांस्कृतिक उत्सव (गणेशोत्सव, दिवाळी)</li>
+                            <li><i class="fas fa-check-circle"></i> युवक-युवती परिचय सभा</li>
+                            <li><i class="fas fa-check-circle"></i> कुटुंब मेळावे आणि पिकनिक</li>
+                            <li><i class="fas fa-check-circle"></i> शैक्षणिक आणि करिअर मार्गदर्शन</li>
+                        </ul>
+                        <a href="/events/" class="service-btn">कार्यक्रम पहा</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">५००+</div>
+                    <div class="stat-label">यशस्वी विवाह</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">१०००+</div>
+                    <div class="stat-label">सदस्य कुटुंबे</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">२५+</div>
+                    <div class="stat-label">वर्षांचा अनुभव</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">२०+</div>
+                    <div class="stat-label">शहरे</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <h2 class="section-title">आमची यादृच्छिक छायाचित्रे</h2>
+                <p class="section-subtitle">सोमवंशी समाजातील आनंदाचे क्षण</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Maharashtrian Wedding">
+                    <div class="gallery-overlay">परंपरागत विवाह</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sangeet Ceremony">
+                    <div class="gallery-overlay">संगीत समारंभ</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Haldi Ceremony">
+                    <div class="gallery-overlay">हळदी कार्यक्रम</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558557183-8f4e31d1a1f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Community Event">
+                    <div class="gallery-overlay">सामूहिक कार्यक्रम</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="section-header">
+                <h2 class="section-title">आमचे मार्गदर्शक</h2>
+                <p class="section-subtitle">अनुभवी आणि समर्पित टीम</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="team-name">श्री. राजेश सोमवंशी</h3>
+                    <p class="team-role">अध्यक्ष</p>
+                    <p class="team-bio">२५+ वर्षांचा सामाजिक कार्याचा अनुभव. ५००+ विवाह सुयशस्वीरित्या पार पाडले.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="team-name">श्रीमती. प्रीती सोमवंशी</h3>
+                    <p class="team-role">विवाह मार्गदर्शक</p>
+                    <p class="team-bio">मानसशास्त्र तज्ज्ञ. युवक-युवतींच्या मार्गदर्शनात विशेष.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="team-name">श्री. संजय सोमवंशी</h3>
+                    <p class="team-role">कार्यक्रम संयोजक</p>
+                    <p class="team-bio">१००+ सामाजिक कार्यक्रमांच्या आयोजनाचा अनुभव.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="team-name">श्रीमती. स्मिता सोमवंशी</h3>
+                    <p class="team-role">परंपरा तज्ज्ञ</p>
+                    <p class="team-bio">वैदिक विधी आणि सोमवंशी परंपरांचे खास ज्ञान.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section traditional-border">
+            <h2 class="cta-title">तुमची प्रेमकथा लिहायला तयार आहात का?</h2>
+            <p class="cta-text">आमच्यासोबत जोडून रहा आणि तुमच्यासाठी योग्य जोडीदार शोधण्याची सुरुवात करा. सोमवंशी समाजातील विश्वासार्ह आणि सुरक्षित प्लॅटफॉर्म.</p>
+            <div class="cta-buttons">
+                <a href="/register/" class="btn-register" style="padding: 15px 40px;">
+                    <i class="fas fa-user-plus"></i> नोंदणी करा
+                </a>
+                <a href="/contact/" class="btn-login" style="padding: 15px 40px;">
+                    <i class="fas fa-phone-alt"></i> संपर्क करा
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Add custom fonts for Marathi -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    .marathi-font {
+        font-family: 'Hind', 'Noto Sans Devanagari', sans-serif;
+    }
+</style>
+{% endblock %}
+
+{% block page_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animation to stats
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        statNumbers.forEach(stat => {
+            const finalNumber = stat.textContent;
+            stat.textContent = '०';
+            
+            let current = 0;
+            const increment = parseInt(finalNumber.replace(/[^0-9]/g, '')) / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= parseInt(finalNumber.replace(/[^0-9]/g, ''))) {
+                    stat.textContent = finalNumber;
+                    clearInterval(timer);
+                } else {
+                    // Convert to Marathi numerals
+                    stat.textContent = convertToMarathiNumerals(Math.floor(current));
+                }
+            }, 30);
+        });
+        
+        function convertToMarathiNumerals(num) {
+            const marathiNumerals = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return num.toString().split('').map(digit => marathiNumerals[digit]).join('') + '+';
+        }
+        
+        // Gallery lightbox (simple implementation)
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                const overlay = document.createElement('div');
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    cursor: pointer;
+                `;
+                
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    border-radius: 10px;
+                    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+                `;
+                
+                overlay.appendChild(img);
+                document.body.appendChild(overlay);
+                
+                overlay.addEventListener('click', function() {
+                    document.body.removeChild(overlay);
+                });
+            });
+        });
+        
+        // Add floating hearts decoration
+        for (let i = 0; i < 10; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.style.cssText = `
+                position: absolute;
+                color: rgba(246, 173, 85, 0.3);
+                font-size: ${20 + Math.random() * 20}px;
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                animation: float ${3 + Math.random() * 4}s infinite ease-in-out;
+                pointer-events: none;
+                z-index: 0;
+            `;
+            
+            document.querySelector('.about-page').appendChild(heart);
+        }
+        
+        // Add CSS for floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(10deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

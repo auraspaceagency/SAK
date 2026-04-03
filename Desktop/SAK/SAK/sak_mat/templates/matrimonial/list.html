@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>विवाह इच्छुक उमेदवार</h2>
+
+{% for c in candidates %}
+<div style="border:1px solid maroon; padding:15px; margin-bottom:15px; border-radius:8px;">
+    <h3>{{ c.first_name }} {{ c.last_name }}</h3>
+    <p><strong>शिक्षण:</strong> {{ c.education }}</p>
+    <p><strong>व्यवसाय:</strong> {{ c.profession }}</p>
+    <p><strong>उत्पन्न:</strong> {{ c.income }}</p>
+    <p><strong>वैवाहिक स्थिती:</strong> {{ c.marital_status }}</p>
+</div>
+{% empty %}
+<p>सध्या कोणतेही प्रोफाइल उपलब्ध नाहीत.</p>
+{% endfor %}
+{% endblock %}

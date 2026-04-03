@@ -1,0 +1,1486 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} उमेदवार नोंदणी | सोमवंशी आर्य क्षत्रिय समाज {% endblock %}
+
+{% block page_css %}
+<style>
+    /* Registration Page Styles */
+    .register-page {
+        min-height: 100vh;
+        padding: 100px 20px 60px;
+        background: linear-gradient(135deg, #fffaf0 0%, #fff5f5 100%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image: radial-gradient(#fecaca 1px, transparent 1px);
+        background-size: 30px 30px;
+        background-attachment: fixed;
+    }
+
+    .register-container {
+        max-width: 1000px;
+        width: 100%;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(198, 48, 48, 0.15);
+        min-height: 700px;
+        border: 2px solid #f6ad55;
+        display: flex;
+        position: relative;
+    }
+
+    .register-container::before {
+        content: '🪷';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 0 15px;
+        color: #c53030;
+        font-size: 24px;
+        z-index: 1;
+    }
+
+    /* Image Section */
+    .register-image-section {
+        flex: 1;
+        position: relative;
+        background: linear-gradient(45deg, rgba(112, 36, 89, 0.9), rgba(198, 48, 48, 0.7)), 
+                    url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-content {
+        text-align: center;
+        padding: 40px;
+        color: white;
+        position: relative;
+        z-index: 2;
+    }
+
+    .image-content i {
+        font-size: 60px;
+        color: #f6ad55;
+        margin-bottom: 30px;
+        animation: heartbeat 1.5s infinite;
+        display: block;
+    }
+
+    .image-title {
+        font-family: 'Shivaji01', serif;
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #f6ad55;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+        line-height: 1.6;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .features-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(246, 173, 85, 0.3);
+        margin-top: 40px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .feature-item i {
+        color: #f6ad55;
+        font-size: 20px;
+        min-width: 30px;
+    }
+
+    /* Form Section */
+    .register-form-section {
+        flex: 1;
+        padding: 60px 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        position: relative;
+        overflow-y: auto;
+        max-height: 700px;
+    }
+
+    .register-form-section::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .register-form-section::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .register-form-section::-webkit-scrollbar-thumb {
+        background: #f6ad55;
+        border-radius: 10px;
+    }
+
+    .register-form-section::-webkit-scrollbar-thumb:hover {
+        background: #c53030;
+    }
+
+    .register-form-section::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #702459, #c53030);
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .logo-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .form-logo {
+        height: 70px;
+        width: auto;
+        border-radius: 50%;
+        padding: 5px;
+        background: linear-gradient(135deg, #f6ad55, #fbbf24);
+    }
+
+    .logo-wrapper h2 {
+        font-family: 'Shivaji01', serif;
+        color: #702459;
+        font-size: 22px;
+        line-height: 1.3;
+        max-width: 200px;
+        text-align: left;
+    }
+
+    .register-title {
+        font-family: 'Shivaji01', serif;
+        color: #702459;
+        font-size: 36px;
+        margin-bottom: 10px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .register-title::after {
+        content: '❤';
+        position: absolute;
+        right: -35px;
+        top: 0;
+        color: #c53030;
+        font-size: 30px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    .register-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    /* Form Styles */
+    #registerForm {
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .form-group label i {
+        color: #f6ad55;
+        font-size: 16px;
+        min-width: 24px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .form-row.full-width {
+        grid-template-columns: 1fr;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 15px;
+        transition: all 0.3s;
+        background: #fffaf0;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #f6ad55;
+        box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+        background: white;
+    }
+
+    .form-control::placeholder {
+        color: #a0aec0;
+    }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 20px;
+        padding-right: 45px;
+    }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #718096;
+        font-size: 16px;
+    }
+
+    .input-with-icon input {
+        padding-left: 45px;
+    }
+
+    .age-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .age-display {
+        background: #f6ad55;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        min-width: 80px;
+        text-align: center;
+    }
+
+    .age-label {
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        font-weight: 500;
+    }
+
+    /* Terms and Conditions */
+    .terms-container {
+        background: #fffaf0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 2px solid #fed7e2;
+    }
+
+    .terms-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .terms-header i {
+        color: #f6ad55;
+        font-size: 20px;
+    }
+
+    .terms-header h3 {
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .terms-content {
+        font-family: 'Shivaji02', sans-serif;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+        max-height: 200px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .terms-content::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .terms-content::-webkit-scrollbar-thumb {
+        background: #f6ad55;
+        border-radius: 3px;
+    }
+
+    .terms-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .terms-checkbox input {
+        width: 18px;
+        height: 18px;
+        accent-color: #f6ad55;
+    }
+
+    .terms-checkbox label {
+        font-family: 'Shivaji02', sans-serif;
+        color: #4a5568;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .terms-checkbox label a {
+        color: #702459;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .terms-checkbox label a:hover {
+        text-decoration: underline;
+        color: #f6ad55;
+    }
+
+    /* Error Messages */
+    .error-message {
+        color: #e53e3e;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 14px;
+        margin-top: 5px;
+        min-height: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .error-message i {
+        font-size: 12px;
+    }
+
+    /* Success Message */
+    .success-message {
+        color: #38a169;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 14px;
+        margin-top: 5px;
+        min-height: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* Register Button */
+    .register-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #702459, #c53030);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(112, 36, 89, 0.3);
+    }
+
+    .register-btn:disabled {
+        background: #cbd5e0;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .register-btn::after {
+        content: '→';
+        position: absolute;
+        right: 20px;
+        opacity: 0;
+        transition: all 0.3s;
+    }
+
+    .register-btn:hover::after {
+        opacity: 1;
+        right: 15px;
+    }
+
+    /* Login Link */
+    .login-link {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        font-family: 'Shivaji02', sans-serif;
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .login-link a {
+        color: #702459;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+        color: #f6ad55;
+    }
+
+    /* Progress Steps */
+    .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .progress-steps::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e2e8f0;
+        z-index: 1;
+    }
+
+    .progress-bar {
+        position: absolute;
+        top: 25px;
+        left: 0;
+        height: 2px;
+        background: #f6ad55;
+        transition: width 0.3s;
+        z-index: 2;
+    }
+
+    .step {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        flex: 1;
+    }
+
+    .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        color: #a0aec0;
+        font-size: 18px;
+        transition: all 0.3s;
+    }
+
+    .step.active .step-circle {
+        border-color: #f6ad55;
+        background: #f6ad55;
+        color: white;
+        box-shadow: 0 5px 15px rgba(246, 173, 85, 0.3);
+    }
+
+    .step-label {
+        font-family: 'Shivaji02', sans-serif;
+        color: #a0aec0;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+
+    .step.active .step-label {
+        color: #702459;
+        font-weight: 600;
+    }
+
+    /* Decorative Elements */
+    .decorative-heart {
+        position: absolute;
+        color: rgba(246, 173, 85, 0.2);
+        font-size: 40px;
+        animation: float 6s infinite ease-in-out;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .heart-1 {
+        top: 5%;
+        left: 5%;
+        animation-delay: 0s;
+    }
+
+    .heart-2 {
+        top: 15%;
+        right: 8%;
+        animation-delay: 2s;
+    }
+
+    .heart-3 {
+        bottom: 20%;
+        left: 10%;
+        animation-delay: 4s;
+    }
+
+    /* Animations */
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(15deg); }
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    }
+
+    .loading-spinner {
+        text-align: center;
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #f6ad55;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+    }
+
+    .loading-spinner p {
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        font-size: 16px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Form Steps */
+    .form-step {
+        display: none;
+        animation: slideIn 0.5s ease;
+    }
+
+    .form-step.active {
+        display: block;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1100px) {
+        .register-container {
+            max-width: 900px;
+            min-height: 650px;
+        }
+        
+        .register-form-section {
+            padding: 50px 40px;
+        }
+        
+        .image-title {
+            font-size: 32px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .register-container {
+            flex-direction: column;
+            max-width: 600px;
+            min-height: auto;
+        }
+        
+        .register-image-section {
+            height: 400px;
+        }
+        
+        .register-form-section {
+            padding: 40px 30px;
+        }
+        
+        .image-content {
+            padding: 30px;
+        }
+        
+        .image-title {
+            font-size: 28px;
+        }
+        
+        .register-title {
+            font-size: 32px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .register-page {
+            padding: 80px 15px 40px;
+        }
+        
+        .register-form-section {
+            padding: 30px 25px;
+        }
+        
+        .register-title {
+            font-size: 28px;
+        }
+        
+        .logo-wrapper {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .logo-wrapper h2 {
+            text-align: center;
+            max-width: 100%;
+        }
+        
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .progress-steps {
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .progress-steps::before {
+            display: none;
+        }
+        
+        .progress-bar {
+            display: none;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .step-circle {
+            margin: 0;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .register-page {
+            padding: 70px 10px 30px;
+        }
+        
+        .register-form-section {
+            padding: 25px 20px;
+        }
+        
+        .register-title {
+            font-size: 24px;
+        }
+        
+        .register-title::after {
+            right: -25px;
+            font-size: 20px;
+        }
+        
+        .image-title {
+            font-size: 24px;
+        }
+        
+        .features-list {
+            padding: 20px;
+        }
+        
+        .feature-item {
+            font-size: 14px;
+        }
+        
+        .terms-content {
+            max-height: 150px;
+        }
+    }
+</style>
+<style>
+    /* फॉर्म सेक्शन स्क्रोल करण्यासाठी */
+.register-form-section {
+  width: 100%;
+  min-height: 100vh; /* पूर्ण स्क्रीन उंची */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 0;
+  overflow-y: auto; /* अनुलंब स्क्रोल */
+}
+
+.form-container {
+  width: 100%;
+  max-width: 800px; /* कमाल रुंदी */
+  padding: 30px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin: 20px;
+  position: relative;
+}
+
+/* जर तुम्हाला फॉर्म स्क्रोलबार हवा असेल तर */
+.form-body {
+  max-height: 70vh; /* फॉर्म बॉडीची कमाल उंची */
+  overflow-y: auto; /* आवश्यक असल्यास स्क्रोल */
+  padding-right: 10px;
+}
+
+/* स्क्रोलबार स्टाईलिंग */
+.form-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.form-body::-webkit-scrollbar-thumb {
+  background: #c62828;
+  border-radius: 10px;
+}
+
+.form-body::-webkit-scrollbar-thumb:hover {
+  background: #a31515;
+}
+
+/* फॉर्म हेडर स्क्रोल होऊ नये म्हणून */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  overflow: visible;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* मोबाईलसाठी सुधारणा */
+@media (max-width: 768px) {
+  .register-form-section {
+    padding: 10px 0;
+    min-height: calc(100vh - 40px);
+  }
+  
+  .form-container {
+    padding: 20px 15px;
+    margin: 10px;
+    max-width: 95%;
+  }
+  
+  .form-body {
+    max-height: 65vh;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>नोंदणी प्रक्रिया सुरू आहे...</p>
+    </div>
+</div>
+
+<!-- Decorative Hearts -->
+<div class="decorative-heart heart-1">❤</div>
+<div class="decorative-heart heart-2">❤</div>
+<div class="decorative-heart heart-3">❤</div>
+
+<div class="register-page">
+    <div class="register-container">
+        <!-- Image Section with Marathi Wedding Photo -->
+        <div class="register-image-section">
+            <div class="image-content">
+                <i class="fas fa-heart"></i>
+                <h2 class="image-title">सुखी संसाराची पहिली पायरी</h2>
+                <p class="image-subtitle">सोमवंशी समाजातील योग्य जोडीदार शोधण्यासाठी आजच नोंदणी करा.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-user-shield"></i>
+                        <span><strong>सुरक्षित नोंदणी:</strong> आपली खाजगी माहिती पूर्णतः संरक्षित</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-search"></i>
+                        <span><strong>सुपरिचित प्रोफाईल:</strong> केवळ प्रमाणित कुटुंबांशीच संपर्क</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-handshake"></i>
+                        <span><strong>विशेष मार्गदर्शन:</strong> विवाहापर्यंत संपूर्ण सहाय्य</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Form Section -->
+        <div class="register-form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="logo-wrapper">
+                        <img src="{% static 'images/logo.png' %}" alt="समाज लोगो" class="form-logo">
+                        <h2>सोमवंशी आर्य क्षत्रिय समाज</h2>
+                    </div>
+                    <h1 class="register-title">उमेदवार नोंदणी</h1>
+                    <p class="register-subtitle">खालील माहिती अचूक भरून आपली नोंदणी पूर्ण करा</p>
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="progress-bar" id="progressBar" style="width: 33.33%"></div>
+                        <div class="step active" id="step1">
+                            <div class="step-circle">१</div>
+                            <div class="step-label">वैयक्तिक माहिती</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-circle">२</div>
+                            <div class="step-label">संपर्क माहिती</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-circle">३</div>
+                            <div class="step-label">नोंदणी पूर्ण</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Multi-step Form -->
+                <form id="registerForm" method="post" action="{% url 'matrimonial:register_candidate' %}">
+                    {% csrf_token %}
+                    
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step1Form">
+                        <h3 style="font-family: 'Shivaji02', sans-serif; color: #702459; margin-bottom: 20px;">
+                            <i class="fas fa-user-circle"></i> वैयक्तिक माहिती
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first_name"><i class="fas fa-user"></i> नाव *</label>
+                                <input type="text" id="first_name" name="first_name" class="form-control" placeholder="आपले नाव" required>
+                                <div class="error-message" id="firstNameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="middle_name"><i class="fas fa-user-friends"></i> वडिलांचे नाव</label>
+                                <input type="text" id="middle_name" name="middle_name" class="form-control" placeholder="वडिलांचे नाव">
+                                <div class="error-message" id="middleNameError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="last_name"><i class="fas fa-user-tag"></i> आडनाव *</label>
+                                <input type="text" id="last_name" name="last_name" class="form-control" placeholder="आडनाव" required>
+                                <div class="error-message" id="lastNameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender"><i class="fas fa-venus-mars"></i> लिंग *</label>
+                                <select id="gender" name="gender" class="form-control" required>
+                                    <option value="">लिंग निवडा</option>
+                                    <option value="male">पुरुष</option>
+                                    <option value="female">स्त्री</option>
+                                    <option value="other">इतर</option>
+                                </select>
+                                <div class="error-message" id="genderError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthdate"><i class="fas fa-birthday-cake"></i> जन्मतारीख *</label>
+                                <input type="date" id="birthdate" name="birthdate" class="form-control" required>
+                                <div class="error-message" id="birthdateError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> वय</label>
+                                <div class="age-container">
+                                    <div class="age-label">वय:</div>
+                                    <div class="age-display" id="ageDisplay">--</div>
+                                    <span style="font-family: 'Shivaji02', sans-serif; color: #666;">वर्षे</span>
+                                </div>
+                                <input type="hidden" id="age" name="age">
+                                <div class="success-message" id="ageSuccess"></div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="register-btn" id="nextStep1">
+                            पुढे जा <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Step 2: Contact Information -->
+                    <div class="form-step" id="step2Form">
+                        <h3 style="font-family: 'Shivaji02', sans-serif; color: #702459; margin-bottom: 20px;">
+                            <i class="fas fa-address-book"></i> संपर्क माहिती
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> ईमेल आयडी *</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="आपला ईमेल पत्ता" required>
+                            </div>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact"><i class="fas fa-mobile-alt"></i> मोबाईल नंबर *</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="contact" name="contact" class="form-control" placeholder="आपला मोबाईल नंबर" required>
+                            </div>
+                            <div class="error-message" id="contactError"></div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="terms-container">
+                            <div class="terms-header">
+                                <i class="fas fa-file-contract"></i>
+                                <h3>नियम व अटी</h3>
+                            </div>
+                            <div class="terms-content">
+                                <p>१. सोमवंशी आर्य क्षत्रिय समाजाच्या विवाह सेवेसाठी नोंदणी करताना खालील अटींशी सहमती दर्शवता:</p>
+                                <p>२. सर्व माहिती खरी आणि अचूक आहे याची खात्री करा.</p>
+                                <p>३. आम्ही आपली खाजगी माहिती काळजीपूर्वक संरक्षित करू.</p>
+                                <p>४. फक्त प्रमाणित सदस्यांना आपली माहिती दर्शविली जाईल.</p>
+                                <p>५. कोणतीही खोटी माहिती दिल्यास नोंदणी रद्द केली जाईल.</p>
+                                <p>६. समाजाच्या मूल्यांना अनुसरून वागणे आवश्यक आहे.</p>
+                            </div>
+                            <div class="terms-checkbox">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">मी वरील सर्व <a href="/terms/">नियम व अटी</a> व <a href="/privacy/">गोपनीयता धोरण</a> स्वीकारतो/ते *</label>
+                            </div>
+                            <div class="error-message" id="termsError"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <button type="button" class="register-btn" id="prevStep2">
+                                <i class="fas fa-arrow-left"></i> मागे जा
+                            </button>
+                            <button type="submit" id="submitBtn" class="register-btn">
+                                <i class="fas fa-user-plus"></i> नोंदणी पूर्ण करा
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Success Message -->
+                    <div class="form-step" id="step3Form">
+                        <div style="text-align: center; padding: 40px 0;">
+                            <div style="width: 100px; height: 100px; background: #38a169; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+                                <i class="fas fa-check" style="color: white; font-size: 40px;"></i>
+                            </div>
+                            <h3 style="font-family: 'Shivaji01', serif; color: #702459; margin-bottom: 20px;">
+                                नोंदणी यशस्वी!
+                            </h3>
+                            <p style="font-family: 'Shivaji02', sans-serif; color: #666; margin-bottom: 30px; line-height: 1.6;">
+                                आपली नोंदणी यशस्वीरित्या पूर्ण झाली आहे. आमच्या टीम सदस्य आपल्याशी लवकरच संपर्क साधतील.
+                            </p>
+                            <div style="background: #fffaf0; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                                <p style="font-family: 'Shivaji02', sans-serif; color: #702459; font-weight: 600; margin-bottom: 10px;">
+                                    आपले नोंदणी क्रमांक: <span id="registrationNumber" style="color: #f6ad55;">SMV-{{ random_number }}</span>
+                                </p>
+                                <p style="font-family: 'Shivaji02', sans-serif; color: #666; font-size: 14px;">
+                                    कृपया हा क्रमांक संग्रहीत ठेवा भविष्यातील संदर्भासाठी.
+                                </p>
+                            </div>
+                            <a href="/login/" class="register-btn" style="text-decoration: none; display: inline-block; width: auto; padding: 15px 40px;">
+                                <i class="fas fa-sign-in-alt"></i> लॉगिन पृष्ठावर जा
+                            </a>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="login-link">
+                    आधीपासून नोंदणी केली आहे? <a href="/login/">लॉगिन करा</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements
+    const step1Form = document.getElementById('step1Form');
+    const step2Form = document.getElementById('step2Form');
+    const step3Form = document.getElementById('step3Form');
+    const nextStep1Btn = document.getElementById('nextStep1');
+    const prevStep2Btn = document.getElementById('prevStep2');
+    const submitBtn = document.getElementById('submitBtn');
+    const birthdateInput = document.getElementById('birthdate');
+    const ageDisplay = document.getElementById('ageDisplay');
+    const ageInput = document.getElementById('age');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const progressBar = document.getElementById('progressBar');
+    const steps = document.querySelectorAll('.step');
+    
+    // Current step
+    let currentStep = 1;
+    const totalSteps = 3;
+    
+    // Show loading overlay
+    function showLoading() {
+        loadingOverlay.style.display = 'flex';
+    }
+    
+    function hideLoading() {
+        loadingOverlay.style.display = 'none';
+    }
+    
+    // Update progress bar
+    function updateProgressBar() {
+        const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        progressBar.style.width = `${progressPercentage}%`;
+        
+        // Update step indicators
+        steps.forEach((step, index) => {
+            if (index + 1 <= currentStep) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+    }
+    
+    // Calculate age from birthdate
+    function calculateAge() {
+        const birthdate = new Date(birthdateInput.value);
+        const today = new Date();
+        
+        if (birthdate && birthdate <= today) {
+            let age = today.getFullYear() - birthdate.getFullYear();
+            const monthDiff = today.getMonth() - birthdate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthdate.getDate())) {
+                age--;
+            }
+            
+            ageDisplay.textContent = age;
+            ageInput.value = age;
+            
+            // Show success message
+            const ageSuccess = document.getElementById('ageSuccess');
+            ageSuccess.innerHTML = `<i class="fas fa-check-circle"></i> आपले वय ${age} वर्षे आहे`;
+            
+            return age;
+        }
+        return null;
+    }
+    
+    // Age calculation on birthdate change
+    birthdateInput.addEventListener('change', function() {
+        const age = calculateAge();
+        
+        if (age !== null) {
+            if (age < 18) {
+                document.getElementById('birthdateError').innerHTML = '<i class="fas fa-exclamation-circle"></i> नोंदणीसाठी किमान वय १८ वर्षे असावे';
+            } else if (age > 100) {
+                document.getElementById('birthdateError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया योग्य जन्मतारीख टाका';
+            } else {
+                document.getElementById('birthdateError').innerHTML = '';
+            }
+        }
+    });
+    
+    // Set max date to today for birthdate
+    const today = new Date();
+    const maxDate = today.toISOString().split('T')[0];
+    birthdateInput.max = maxDate;
+    
+    // Validate step 1
+    function validateStep1() {
+        const firstName = document.getElementById('first_name').value.trim();
+        const lastName = document.getElementById('last_name').value.trim();
+        const gender = document.getElementById('gender').value;
+        const birthdate = birthdateInput.value;
+        const age = calculateAge();
+        
+        let isValid = true;
+        
+        // Reset errors
+        document.querySelectorAll('.error-message').forEach(el => el.innerHTML = '');
+        
+        // Validate first name
+        if (!firstName) {
+            document.getElementById('firstNameError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया नाव टाका';
+            isValid = false;
+        } else if (firstName.length < 2) {
+            document.getElementById('firstNameError').innerHTML = '<i class="fas fa-exclamation-circle"></i> नाव किमान २ अक्षरे असावे';
+            isValid = false;
+        }
+        
+        // Validate last name
+        if (!lastName) {
+            document.getElementById('lastNameError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया आडनाव टाका';
+            isValid = false;
+        }
+        
+        // Validate gender
+        if (!gender) {
+            document.getElementById('genderError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया लिंग निवडा';
+            isValid = false;
+        }
+        
+        // Validate birthdate
+        if (!birthdate) {
+            document.getElementById('birthdateError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया जन्मतारीख टाका';
+            isValid = false;
+        } else if (age !== null && age < 18) {
+            document.getElementById('birthdateError').innerHTML = '<i class="fas fa-exclamation-circle"></i> नोंदणीसाठी किमान वय १८ वर्षे असावे';
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    // Validate step 2
+    function validateStep2() {
+        const email = document.getElementById('email').value.trim();
+        const contact = document.getElementById('contact').value.trim();
+        const terms = document.getElementById('terms').checked;
+        
+        let isValid = true;
+        
+        // Reset errors
+        document.getElementById('emailError').innerHTML = '';
+        document.getElementById('contactError').innerHTML = '';
+        document.getElementById('termsError').innerHTML = '';
+        
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            document.getElementById('emailError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया ईमेल पत्ता टाका';
+            isValid = false;
+        } else if (!emailRegex.test(email)) {
+            document.getElementById('emailError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया वैध ईमेल पत्ता टाका';
+            isValid = false;
+        }
+        
+        // Validate contact
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!contact) {
+            document.getElementById('contactError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया मोबाईल नंबर टाका';
+            isValid = false;
+        } else if (!phoneRegex.test(contact)) {
+            document.getElementById('contactError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया १० अंकी मोबाईल नंबर टाका';
+            isValid = false;
+        }
+        
+        // Validate terms
+        if (!terms) {
+            document.getElementById('termsError').innerHTML = '<i class="fas fa-exclamation-circle"></i> कृपया नियम व अटी स्वीकारा';
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    // Toast notification function
+    function showToast(message, type = 'success') {
+        // Remove existing toast
+        const existingToast = document.querySelector('.custom-toast');
+        if (existingToast) {
+            existingToast.remove();
+        }
+        
+        // Create toast
+        const toast = document.createElement('div');
+        toast.className = `custom-toast ${type}`;
+        toast.innerHTML = `
+            <div class="toast-content">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            </div>
+        `;
+        
+        // Add styles
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'success' ? '#38a169' : '#e53e3e'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            font-family: 'Shivaji02', sans-serif;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Remove after 5 seconds
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 5000);
+        
+        // Add CSS for animations
+        if (!document.querySelector('#toast-animations')) {
+            const style = document.createElement('style');
+            style.id = 'toast-animations';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+    
+    // Step navigation
+    nextStep1Btn.addEventListener('click', function() {
+        if (validateStep1()) {
+            step1Form.classList.remove('active');
+            step2Form.classList.add('active');
+            currentStep = 2;
+            updateProgressBar();
+            
+            // Auto-focus on email field
+            setTimeout(() => {
+                document.getElementById('email').focus();
+            }, 300);
+        } else {
+            showToast('कृपया सर्व आवश्यक माहिती अचूक भरा', 'error');
+        }
+    });
+    
+    prevStep2Btn.addEventListener('click', function() {
+        step2Form.classList.remove('active');
+        step1Form.classList.add('active');
+        currentStep = 1;
+        updateProgressBar();
+    });
+    
+    // Form submission
+    submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (!validateStep2()) {
+            showToast('कृपया सर्व आवश्यक माहिती अचूक भरा', 'error');
+            return;
+        }
+        
+        if (!validateStep1()) {
+            // Go back to step 1 if validation fails
+            step2Form.classList.remove('active');
+            step1Form.classList.add('active');
+            currentStep = 1;
+            updateProgressBar();
+            showToast('कृपया वैयक्तिक माहिती पुन्हा तपासा', 'error');
+            return;
+        }
+        
+        showLoading();
+        
+        // Simulate API call delay
+        setTimeout(() => {
+            hideLoading();
+            
+            // Show success message
+            step2Form.classList.remove('active');
+            step3Form.classList.add('active');
+            currentStep = 3;
+            updateProgressBar();
+            
+            // Generate random registration number
+            const randomNum = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('registrationNumber').textContent = `SMV-${randomNum}`;
+            
+            showToast('नोंदणी यशस्वीरित्या पूर्ण झाली!', 'success');
+            
+            // In production, you would submit the form here
+            // document.getElementById('registerForm').submit();
+            
+        }, 2000);
+    });
+    
+    // Auto-fill demo data for testing
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('demo') === 'true') {
+        // Fill demo data
+        document.getElementById('first_name').value = 'राजेश';
+        document.getElementById('middle_name').value = 'शंकर';
+        document.getElementById('last_name').value = 'सोमवंशी';
+        document.getElementById('gender').value = 'male';
+        
+        // Set birthdate for 28 years ago
+        const birthdate = new Date();
+        birthdate.setFullYear(birthdate.getFullYear() - 28);
+        birthdateInput.value = birthdate.toISOString().split('T')[0];
+        calculateAge();
+        
+        document.getElementById('email').value = 'demo@somavanshi.com';
+        document.getElementById('contact').value = '9876543210';
+        document.getElementById('terms').checked = true;
+        
+        showToast('डेमो डेटा स्वयंचलित भरला गेला आहे. पुढे जाण्यासाठी "पुढे जा" बटण दाबा.', 'info');
+    }
+    
+    // Add floating hearts
+    function addFloatingHearts() {
+        const container = document.querySelector('.register-page');
+        const hearts = ['❤', '💖', '💗', '💓', '💞'];
+        
+        for (let i = 0; i < 8; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.cssText = `
+                position: absolute;
+                color: rgba(246, 173, 85, ${0.1 + Math.random() * 0.2});
+                font-size: ${20 + Math.random() * 30}px;
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                animation: float ${4 + Math.random() * 6}s infinite ease-in-out ${Math.random() * 3}s;
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0.7;
+            `;
+            container.appendChild(heart);
+        }
+    }
+    
+    // Initialize floating hearts
+    addFloatingHearts();
+    
+    // Initialize progress bar
+    updateProgressBar();
+});
+</script>
+{% endblock %}

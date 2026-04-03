@@ -1,0 +1,1071 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}लॉगिन - सोमवंशी आर्य क्षत्रिय समाज{% endblock %}
+
+{% block page_css %}
+<style>
+    /* Login Page Styles */
+    .login-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fffaf0 0%, #fff5f5 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        background-image: radial-gradient(#fecaca 1px, transparent 1px);
+        background-size: 30px 30px;
+        background-attachment: fixed;
+    }
+
+    .login-container {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(198, 48, 48, 0.15);
+        min-height: 700px;
+        border: 2px solid #f6ad55;
+        position: relative;
+    }
+
+    .login-container::before {
+        content: '🪷';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 0 15px;
+        color: #c53030;
+        font-size: 24px;
+        z-index: 1;
+    }
+
+    /* Image Section */
+    .login-image-section {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .wedding-image {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(112, 36, 89, 0.9), rgba(198, 48, 48, 0.7)), 
+                    url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-content {
+        text-align: center;
+        padding: 40px;
+        color: white;
+        position: relative;
+        z-index: 2;
+    }
+
+    .image-content i {
+        font-size: 60px;
+        color: #f6ad55;
+        margin-bottom: 30px;
+        animation: heartbeat 1.5s infinite;
+        display: block;
+    }
+
+    .image-title {
+        font-family: 'Shivaji01', serif;
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #f6ad55;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+        line-height: 1.6;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .features-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(246, 173, 85, 0.3);
+        margin-top: 40px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .feature-item i {
+        color: #f6ad55;
+        font-size: 20px;
+        min-width: 30px;
+    }
+
+    /* Form Section */
+    .login-form-section {
+        flex: 1;
+        padding: 60px 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-form-section::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #702459, #c53030);
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .logo-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .form-logo {
+        height: 70px;
+        width: auto;
+        border-radius: 50%;
+        padding: 5px;
+        background: linear-gradient(135deg, #f6ad55, #fbbf24);
+    }
+
+    .logo-wrapper h2 {
+        font-family: 'Shivaji01', serif;
+        color: #702459;
+        font-size: 22px;
+        line-height: 1.3;
+        max-width: 200px;
+        text-align: left;
+    }
+
+    .login-title {
+        font-family: 'Shivaji01', serif;
+        color: #702459;
+        font-size: 42px;
+        margin-bottom: 10px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .login-title::after {
+        content: '❤';
+        position: absolute;
+        right: -35px;
+        top: 0;
+        color: #c53030;
+        font-size: 30px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    .login-subtitle {
+        font-family: 'Shivaji02', sans-serif;
+        color: #666;
+        font-size: 16px;
+    }
+
+    /* Form Styles */
+    .login-form {
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        margin-bottom: 10px;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .form-group label i {
+        color: #f6ad55;
+        font-size: 16px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 18px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 15px;
+        transition: all 0.3s;
+        background: #fffaf0;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #f6ad55;
+        box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+        background: white;
+    }
+
+    .form-group input::placeholder {
+        color: #a0aec0;
+    }
+
+    .password-input {
+        position: relative;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #718096;
+        cursor: pointer;
+        padding: 8px;
+        font-size: 16px;
+        transition: color 0.3s;
+    }
+
+    .toggle-password:hover {
+        color: #f6ad55;
+    }
+
+    .error-message {
+        color: #e53e3e;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 14px;
+        margin-top: 8px;
+        min-height: 20px;
+    }
+
+    /* Form Options */
+    .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 15px 0;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Shivaji02', sans-serif;
+        color: #4a5568;
+        cursor: pointer;
+    }
+
+    .remember-me input {
+        width: 20px;
+        height: 20px;
+        accent-color: #f6ad55;
+    }
+
+    .forgot-password {
+        color: #702459;
+        text-decoration: none;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 14px;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+
+    .forgot-password:hover {
+        color: #f6ad55;
+        text-decoration: underline;
+    }
+
+    /* Login Button */
+    .login-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #702459, #c53030);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Shivaji02', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(112, 36, 89, 0.3);
+    }
+
+    .login-btn::after {
+        content: '→';
+        position: absolute;
+        right: 20px;
+        opacity: 0;
+        transition: all 0.3s;
+    }
+
+    .login-btn:hover::after {
+        opacity: 1;
+        right: 15px;
+    }
+
+    /* Divider */
+    .divider {
+        text-align: center;
+        margin: 25px 0;
+        position: relative;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+    }
+
+    .divider span {
+        background: white;
+        padding: 0 20px;
+        font-family: 'Shivaji02', sans-serif;
+        color: #718096;
+        font-size: 14px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Register Link */
+    .register-link {
+        display: block;
+        text-align: center;
+        padding: 18px;
+        background: linear-gradient(135deg, #fffaf0, #fed7e2);
+        color: #702459;
+        border: 2px solid #f6ad55;
+        border-radius: 12px;
+        text-decoration: none;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .register-link:hover {
+        background: linear-gradient(135deg, #f6ad55, #fbbf24);
+        color: #702459;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(246, 173, 85, 0.3);
+    }
+
+    /* Social Login */
+    .social-login {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .social-login p {
+        font-family: 'Shivaji02', sans-serif;
+        color: #4a5568;
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+
+    .social-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-btn {
+        flex: 1;
+        padding: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        background: white;
+        font-family: 'Shivaji02', sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .social-btn.google {
+        color: #db4437;
+        border-color: #fecaca;
+    }
+
+    .social-btn.google:hover {
+        background: #fef2f2;
+        border-color: #db4437;
+        transform: translateY(-3px);
+    }
+
+    .social-btn.facebook {
+        color: #4267B2;
+        border-color: #bfdbfe;
+    }
+
+    .social-btn.facebook:hover {
+        background: #eff6ff;
+        border-color: #4267B2;
+        transform: translateY(-3px);
+    }
+
+    /* Form Footer */
+    .form-footer {
+        margin-top: 40px;
+        padding-top: 25px;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+    }
+
+    .form-footer p {
+        font-family: 'Shivaji02', sans-serif;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .form-footer a {
+        color: #702459;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .form-footer a:hover {
+        text-decoration: underline;
+        color: #f6ad55;
+    }
+
+    /* Decorative Elements */
+    .decorative-heart {
+        position: absolute;
+        color: rgba(246, 173, 85, 0.2);
+        font-size: 40px;
+        animation: float 6s infinite ease-in-out;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .heart-1 {
+        top: 5%;
+        left: 5%;
+        animation-delay: 0s;
+    }
+
+    .heart-2 {
+        top: 15%;
+        right: 8%;
+        animation-delay: 2s;
+    }
+
+    .heart-3 {
+        bottom: 20%;
+        left: 10%;
+        animation-delay: 4s;
+    }
+
+    /* Animations */
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(15deg); }
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    }
+
+    .loading-spinner {
+        text-align: center;
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #f6ad55;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+    }
+
+    .loading-spinner p {
+        font-family: 'Shivaji02', sans-serif;
+        color: #702459;
+        font-size: 16px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1100px) {
+        .login-container {
+            max-width: 900px;
+            min-height: 650px;
+        }
+        
+        .login-form-section {
+            padding: 50px 40px;
+        }
+        
+        .image-title {
+            font-size: 32px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .login-container {
+            flex-direction: column;
+            max-width: 600px;
+            min-height: auto;
+        }
+        
+        .login-image-section {
+            height: 400px;
+        }
+        
+        .wedding-image {
+            background: linear-gradient(45deg, rgba(112, 36, 89, 0.9), rgba(198, 48, 48, 0.7)), 
+                        url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .login-form-section {
+            padding: 40px 30px;
+        }
+        
+        .image-content {
+            padding: 30px;
+        }
+        
+        .image-title {
+            font-size: 28px;
+        }
+        
+        .login-title {
+            font-size: 36px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .login-page {
+            padding: 15px;
+        }
+        
+        .login-form-section {
+            padding: 30px 25px;
+        }
+        
+        .login-title {
+            font-size: 32px;
+        }
+        
+        .logo-wrapper {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .logo-wrapper h2 {
+            text-align: center;
+            max-width: 100%;
+        }
+        
+        .social-buttons {
+            flex-direction: column;
+        }
+        
+        .form-options {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .login-page {
+            padding: 10px;
+        }
+        
+        .login-form-section {
+            padding: 25px 20px;
+        }
+        
+        .login-title {
+            font-size: 28px;
+        }
+        
+        .login-title::after {
+            right: -30px;
+            font-size: 24px;
+        }
+        
+        .image-title {
+            font-size: 24px;
+        }
+        
+        .features-list {
+            padding: 20px;
+        }
+        
+        .feature-item {
+            font-size: 14px;
+        }
+    }
+
+    /* Marathi Numerals */
+    .marathi-numeral {
+        font-family: 'Shivaji02', sans-serif;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>लॉगिन प्रक्रिया सुरू आहे...</p>
+    </div>
+</div>
+
+<!-- Decorative Hearts -->
+<div class="decorative-heart heart-1">❤</div>
+<div class="decorative-heart heart-2">❤</div>
+<div class="decorative-heart heart-3">❤</div>
+
+<div class="login-page">
+    <div class="login-container">
+        <!-- Image Section with Marathi Wedding Photo -->
+        <div class="login-image-section">
+            <div class="wedding-image">
+                <div class="image-content">
+                    <i class="fas fa-heart"></i>
+                    <h2 class="image-title">सुखी संसाराची सुरुवात</h2>
+                    <p class="image-subtitle">सोमवंशी समाजातील विश्वासार्ह आणि सुरक्षित प्लॅटफॉर्मवर आपले प्रेमसफर सुरू करा.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-user-check"></i>
+                            <span><strong>प्रमाणित प्रोफाईल:</strong> सर्व सदस्यांची काळजीपूर्वक पार्श्वभूमी तपासणी</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span><strong>100% सुरक्षित:</strong> आपली खाजगी माहिती पूर्णपणे सुरक्षित</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-handshake"></i>
+                            <span><strong><span class="marathi-numeral">५००+</span> यशस्वी विवाह:</strong> आमच्या माध्यमातून सुखी जोडपी</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Login Form Section -->
+        <div class="login-form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="logo-wrapper">
+                        <img src="{% static 'images/logo.png' %}" alt="समाज लोगो" class="form-logo">
+                        <h2>सोमवंशी आर्य क्षत्रिय समाज</h2>
+                    </div>
+                    <h1 class="login-title">लॉगिन करा</h1>
+                    <p class="login-subtitle">आपल्या खात्यात प्रवेश करा आणि योग्य जोडीदार शोधण्यास सुरुवात करा</p>
+                </div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user-circle"></i>
+                            वापरकर्तानाव / ईमेल
+                        </label>
+                        <input type="text" id="username" name="username" placeholder="आपले वापरकर्तानाव किंवा ईमेल पत्ता टाका" required>
+                        <div class="error-message" id="usernameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            पासवर्ड
+                        </label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" placeholder="आपला पासवर्ड टाका" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>या संगणकावर मला लक्षात ठेवा</span>
+                        </label>
+                        <a href="/forgot-password/" class="forgot-password">
+                            <i class="fas fa-key"></i>
+                            पासवर्ड विसरलात?
+                        </a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        लॉगिन करा
+                    </button>
+                    
+                    <div class="divider">
+                        <span>किंवा</span>
+                    </div>
+                    
+                    <a href="/register/" class="register-link">
+                        <i class="fas fa-user-plus"></i>
+                        नवीन सदस्य म्हणून नोंदणी करा
+                    </a>
+                    
+                    <div class="social-login">
+                        <p>सोशल मीडिया खात्याने लॉगिन करा:</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google" id="googleLogin">
+                                <i class="fab fa-google"></i>
+                                Google सोबत लॉगिन
+                            </button>
+                            <button type="button" class="social-btn facebook" id="facebookLogin">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook सोबत लॉगिन
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p>लॉगिन करून, आपण आमच्या <a href="/terms/">वापराच्या अटी</a>, <a href="/privacy/">गोपनीयता धोरण</a> आणि <a href="/community/">समुदाय नियमां</a>शी सहमती दर्शवता.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements
+    const loginForm = document.getElementById('loginForm');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const usernameInput = document.getElementById('username');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const googleLoginBtn = document.getElementById('googleLogin');
+    const facebookLoginBtn = document.getElementById('facebookLogin');
+    
+    // Toggle password visibility
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        // Toggle eye icon
+        const icon = this.querySelector('i');
+        icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    });
+    
+    // Show/hide loading overlay
+    function showLoading() {
+        loadingOverlay.style.display = 'flex';
+    }
+    
+    function hideLoading() {
+        loadingOverlay.style.display = 'none';
+    }
+    
+    // Form validation
+    function validateForm() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        
+        // Reset errors
+        usernameError.textContent = '';
+        passwordError.textContent = '';
+        
+        let isValid = true;
+        
+        // Validate username
+        if (!username) {
+            usernameError.textContent = 'कृपया वापरकर्तानाव किंवा ईमेल पत्ता टाका';
+            isValid = false;
+        } else if (!isValidEmail(username) && username.length < 3) {
+            usernameError.textContent = 'कृपया वैध ईमेल पत्ता किंवा किमान ३ अक्षरे असलेले वापरकर्तानाव टाका';
+            isValid = false;
+        }
+        
+        // Validate password
+        if (!password) {
+            passwordError.textContent = 'कृपया पासवर्ड टाका';
+            isValid = false;
+        } else if (password.length < 6) {
+            passwordError.textContent = 'पासवर्ड किमान ६ वर्णांचा असावा';
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    // Email validation helper
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    // Toast notification function
+    function showToast(message, type = 'success') {
+        // Remove existing toast
+        const existingToast = document.querySelector('.custom-toast');
+        if (existingToast) {
+            existingToast.remove();
+        }
+        
+        // Create toast
+        const toast = document.createElement('div');
+        toast.className = `custom-toast ${type}`;
+        toast.innerHTML = `
+            <div class="toast-content">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            </div>
+        `;
+        
+        // Add styles
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'success' ? '#38a169' : '#e53e3e'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            font-family: 'Shivaji02', sans-serif;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Remove after 5 seconds
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 5000);
+        
+        // Add CSS for animations
+        if (!document.querySelector('#toast-animations')) {
+            const style = document.createElement('style');
+            style.id = 'toast-animations';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+    
+    // Form submission
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!validateForm()) {
+            return;
+        }
+        
+        showLoading();
+        
+        // Simulate API call delay
+        setTimeout(() => {
+            hideLoading();
+            
+            // For demo purposes - in production, you would validate against backend
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            // Demo credentials
+            if ((username === 'demo@somavanshi.com' || username === 'demo') && password === 'demo123') {
+                showToast('लॉगिन यशस्वी! आपले स्वागत आहे.', 'success');
+                
+                // Redirect to dashboard after successful login
+                setTimeout(() => {
+                    window.location.href = '/dashboard/';
+                }, 1500);
+            } else {
+                showToast('चुकीचे वापरकर्तानाव किंवा पासवर्ड. कृपया पुन्हा प्रयत्न करा.', 'error');
+            }
+        }, 2000);
+    });
+    
+    // Social login buttons
+    googleLoginBtn.addEventListener('click', function() {
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            showToast('Google लॉगिन सुरू करण्यासाठी कृपया थोडा वेळ थांबा...', 'info');
+            // In production: window.location.href = '/auth/google/';
+        }, 1000);
+    });
+    
+    facebookLoginBtn.addEventListener('click', function() {
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            showToast('Facebook लॉगिन सुरू करण्यासाठी कृपया थोडा वेळ थांबा...', 'info');
+            // In production: window.location.href = '/auth/facebook/';
+        }, 1000);
+    });
+    
+    // Auto-fill demo credentials for testing
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('demo') === 'true') {
+        usernameInput.value = 'demo@somavanshi.com';
+        passwordInput.value = 'demo123';
+        showToast('डेमो खाते स्वयंचलित भरले गेले आहे. लॉगिन करण्यासाठी "लॉगिन करा" बटण दाबा.', 'info');
+    }
+    
+    // Add floating hearts
+    function addFloatingHearts() {
+        const container = document.querySelector('.login-page');
+        const hearts = ['❤', '💖', '💗', '💓', '💞'];
+        
+        for (let i = 0; i < 8; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.cssText = `
+                position: absolute;
+                color: rgba(246, 173, 85, ${0.1 + Math.random() * 0.2});
+                font-size: ${20 + Math.random() * 30}px;
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                animation: float ${4 + Math.random() * 6}s infinite ease-in-out ${Math.random() * 3}s;
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0.7;
+            `;
+            container.appendChild(heart);
+        }
+    }
+    
+    // Initialize floating hearts
+    addFloatingHearts();
+    
+    // Add CSS for floating animation if not exists
+    if (!document.querySelector('#float-animation')) {
+        const style = document.createElement('style');
+        style.id = 'float-animation';
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translate(0, 0) rotate(0deg); }
+                25% { transform: translate(10px, -20px) rotate(10deg); }
+                50% { transform: translate(-5px, -40px) rotate(-5deg); }
+                75% { transform: translate(-10px, -20px) rotate(-10deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+});
+</script>
+{% endblock %}

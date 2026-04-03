@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>समाजाचे कार्यक्रम</h2>
+
+{% for e in events %}
+<div style="border-left:5px solid maroon; padding:15px; margin-bottom:15px;">
+    <h3>{{ e.title }}</h3>
+    <p><strong>दिनांक:</strong> {{ e.event_date }}</p>
+    <p><strong>स्थळ:</strong> {{ e.location }}</p>
+    <p>{{ e.description }}</p>
+</div>
+{% empty %}
+<p>सध्या कोणतेही कार्यक्रम उपलब्ध नाहीत.</p>
+{% endfor %}
+{% endblock %}

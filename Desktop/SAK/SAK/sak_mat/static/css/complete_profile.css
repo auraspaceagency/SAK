@@ -1,0 +1,44 @@
+.hidden {
+    display: none;
+}
+
+.profile-card {
+    background: #fffaf3;
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+    font-family: Georgia, serif;
+}
+
+.profile-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.edit-input {
+    margin-left: 10px;
+}
+
+.form-box.wide {
+    max-width: 900px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+input, select {
+    padding: 10px;
+    font-size: 15px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+

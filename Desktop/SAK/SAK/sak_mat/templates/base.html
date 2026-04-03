@@ -1,0 +1,1362 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}सोमवंशी आर्य क्षत्रिय समाज{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <!-- TOASTIFY CSS (global utility) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+    <!-- FONT AWESOME FOR ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PAGE-SPECIFIC CSS -->
+    {% block page_css %}{% endblock %}
+   <style>
+        /* NAVBAR ENHANCEMENTS */
+        .navbar {
+            background: linear-gradient(135deg, #8b0000 0%, #b22222 50%, #8b0000 100%);
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #ffd700;
+        }
+        
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 80px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1001;
+        }
+        
+        .logo-container a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-family: 'Shivaji01', 'Noto Sans Devanagari', serif;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.2;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-subtitle {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #ffd700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+            border-radius: 50%;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo:hover img {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .nav-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 16px;
+            padding: 15px 18px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        
+        .nav-links a i {
+            font-size: 16px;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .nav-links a:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            color: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-links a.active {
+            color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            border-radius: 2px;
+        }
+        
+        /* Auth buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+            margin-left: 20px;
+        }
+        
+        .btn-login, .btn-register {
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            white-space: nowrap;
+        }
+        
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-login:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #8b0000;
+            border: 2px solid #ffd700;
+        }
+        
+        .btn-register:hover {
+            background: linear-gradient(135deg, #ffed4e, #ffd700);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* User Profile Dropdown (if logged in) */
+        .user-profile {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .user-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 15px;
+        }
+        
+        .user-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b0000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            margin-top: 10px;
+            display: none;
+            z-index: 1000;
+            border: 1px solid #e0d6c9;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: #5d4037;
+            text-decoration: none;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fff9f0;
+            color: #8b0000;
+            padding-left: 25px;
+        }
+        
+        .dropdown-menu a i {
+            color: #b22222;
+            width: 20px;
+        }
+        
+        .user-profile:hover .dropdown-menu {
+            display: block;
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1100px) {
+            .nav-links a {
+                padding: 15px 12px;
+                font-size: 15px;
+            }
+            
+            .btn-login, .btn-register {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-container {
+                min-height: 70px;
+                padding: 0 15px;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-main {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #8b0000 0%, #b22222 100%);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+                z-index: 999;
+                border-top: 2px solid #ffd700;
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+            }
+            
+            .nav-main.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+            
+            .nav-links a {
+                padding: 15px 20px;
+                border-radius: 10px;
+                justify-content: flex-start;
+                font-size: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links a.active {
+                border-color: #ffd700;
+            }
+            
+            .auth-buttons {
+                margin-left: 0;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-login, .btn-register {
+                padding: 12px 20px;
+                justify-content: center;
+                font-size: 16px;
+            }
+            
+            .user-profile {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+            
+            .user-btn {
+                width: 100%;
+                justify-content: center;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+                margin-top: 10px;
+                display: none;
+                box-shadow: none;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: rgba(0, 0, 0, 0.2);
+            }
+            
+            .dropdown-menu a {
+                color: white;
+            }
+            
+            .dropdown-menu a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: #ffd700;
+            }
+            
+            .user-profile:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .logo-title {
+                font-size: 20px;
+            }
+            
+            .logo img {
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-container {
+                padding: 0 10px;
+            }
+            
+            .logo-text {
+                display: none;
+            }
+            
+            .logo-container a {
+                gap: 0;
+            }
+            
+            .logo-title {
+                font-size: 18px;
+            }
+            
+            .nav-main {
+                top: 70px;
+                padding: 15px;
+            }
+            
+            .nav-links a {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+            
+            .btn-login, .btn-register {
+                padding: 10px 15px;
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .logo img {
+                height: 45px;
+            }
+            
+            .mobile-toggle {
+                font-size: 20px;
+                padding: 8px;
+            }
+        }
+        
+        /* Overlay for mobile menu */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+            backdrop-filter: blur(3px);
+        }
+        
+        .menu-overlay.active {
+            display: block;
+        }
+    </style>
+    <style>
+        /* NAVBAR ENHANCEMENTS (Previous navbar CSS remains here) */
+        /* ... existing navbar CSS ... */
+
+        /* FOOTER STYLES */
+        /* FOOTER FIXES - Add/Replace these styles */
+.site-footer {
+    background: linear-gradient(135deg, #1a0f0f 0%, #2c1b1b 100%);
+    color: #fff;
+    padding: 40px 0 20px;
+    margin-top: auto;
+    border-top: 5px solid #ffd700;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1568496981515-4222d8b44e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=30');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.08;
+    z-index: 1;
+}
+
+.footer-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* FIX: Prevent horizontal overflow */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.content-wrapper {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Simplified responsive design */
+@media (max-width: 1200px) {
+    .footer-container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .site-footer {
+        padding: 30px 0 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 15px;
+    }
+    
+    .footer-logo-section,
+    .footer-section {
+        text-align: center;
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .trust-badges {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        padding: 0 10px;
+    }
+    
+    .footer-logo-title {
+        font-size: 18px;
+    }
+    
+    .footer-logo-subtitle {
+        font-size: 12px;
+    }
+    
+    .footer-section h3 {
+        font-size: 18px;
+    }
+    
+    .footer-links a,
+    .contact-info li {
+        font-size: 14px;
+    }
+    
+    .social-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+    }
+    
+    .badge span {
+        font-size: 11px;
+    }
+}
+
+/* Ensure no element causes horizontal scroll */
+* {
+    box-sizing: border-box;
+}
+
+/* Fix for mobile menu overlay */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    display: none;
+    backdrop-filter: blur(3px);
+}
+
+/* Additional mobile fixes */
+@media (max-width: 768px) {
+    .navbar {
+        position: sticky;
+    }
+    
+    .nav-container {
+        padding: 0 10px;
+    }
+    
+    .nav-main {
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+}
+        
+        .footer-logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+        
+        .footer-logo img {
+            height: 70px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            border-radius: 50%;
+            padding: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+        }
+        
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo-title {
+            font-family: 'Shivaji01', 'Noto Sans Devanagari', serif;
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+        
+        .footer-logo-subtitle {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .footer-description {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .footer-newsletter {
+            width: 100%;
+        }
+        
+        .newsletter-title {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #ffd700;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14px;
+        }
+        
+        .newsletter-input::placeholder {
+            color: #aaa;
+        }
+        
+        .newsletter-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #8b0000;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Shivaji01', 'Noto Sans Devanagari', serif;
+            color: #ffd700;
+            font-size: 22px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #ffd700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        
+        .footer-links a i {
+            color: #ffd700;
+            font-size: 12px;
+            width: 20px;
+        }
+        
+        .footer-links a:hover {
+            color: #ffd700;
+            padding-left: 10px;
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #ccc;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .contact-info i {
+            color: #ffd700;
+            font-size: 16px;
+            margin-top: 3px;
+            min-width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .social-icon:hover {
+            background: #ffd700;
+            color: #8b0000;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding: 25px 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .copyright {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .footer-bottom-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: #ffd700;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .payment-methods i {
+            font-size: 24px;
+            color: #aaa;
+        }
+        
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .badge i {
+            color: #ffd700;
+        }
+        
+        .badge span {
+            font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+            color: #fff;
+            font-size: 12px;
+        }
+        
+        .content-wrapper {
+            flex: 1 0 auto;
+        }
+    </style>
+    <style>
+    /* ROMANTIC THEME VARIABLES */
+    :root {
+        --primary-red: #c53030; /* Softer red */
+        --secondary-red: #9b2c2c;
+        --gold: #f6ad55; /* Warmer gold */
+        --light-gold: #fed7aa;
+        --cream: #fffaf0; /* Warmer cream */
+        --rose: #fed7e2; /* Romantic rose */
+        --maroon: #702459; /* Romantic maroon */
+    }
+
+    /* Navbar - Romantic Update */
+    .navbar {
+        background: linear-gradient(135deg, var(--maroon) 0%, var(--primary-red) 100%);
+        padding: 0;
+        box-shadow: 0 4px 20px rgba(198, 48, 48, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 3px solid var(--gold);
+    }
+
+    .logo-title {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-subtitle {
+        color: var(--light-gold);
+    }
+
+    .nav-links a:hover {
+        color: var(--light-gold);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-links a.active {
+        color: var(--light-gold);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, var(--gold), #fbbf24);
+        color: var(--maroon);
+        border: 2px solid var(--gold);
+    }
+
+    .btn-register:hover {
+        background: linear-gradient(135deg, #fbbf24, var(--gold));
+    }
+
+    /* Body background with romantic pattern */
+    body {
+        background-color: var(--cream);
+        background-image: radial-gradient(var(--rose) 2px, transparent 2px);
+        background-size: 40px 40px;
+        background-attachment: fixed;
+        font-family: 'Shivaji02', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    /* Footer Romantic Update */
+    .site-footer {
+        background: linear-gradient(135deg, var(--maroon) 0%, #702459 100%);
+        border-top: 3px solid var(--gold);
+    }
+
+    .footer-background {
+        background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=20');
+        opacity: 0.15;
+    }
+
+    .footer-logo-title {
+        color: var(--light-gold);
+    }
+
+    .footer-section h3 {
+        color: var(--light-gold);
+    }
+
+    .footer-section h3::after {
+        background: var(--gold);
+    }
+
+    .social-icon:hover {
+        background: var(--gold);
+        color: var(--maroon);
+    }
+
+    /* Hearts decoration */
+    .heart-decoration {
+        position: absolute;
+        color: var(--rose);
+        font-size: 20px;
+        opacity: 0.6;
+        z-index: 0;
+    }
+
+    /* Add floating hearts animation */
+    @keyframes floatHearts {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(10deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Global Toast Container -->
+<div id="toast-container"></div>
+<!-- Top Loading Bar -->
+<div id="page-loader"></div>
+
+<!-- Menu Overlay for Mobile -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo-container">
+            <a href="/">
+                <div class="logo">
+                    <img src="{% static 'images/logo.png' %}" alt="समाज लोगो">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">सोमवंशी आर्य क्षत्रिय समाज</span>
+                    <span class="logo-subtitle">विवाह सेवा</span>
+                </div>
+            </a>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-main" id="navMain">
+            <nav class="nav-links">
+                <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                    <i class="fas fa-home"></i>
+                    <span>मुख्यपृष्ठ</span>
+                </a>
+                <a href="/matrimonial/" class="{% if 'matrimonial' in request.path %}active{% endif %}">
+                    <i class="fas fa-heart"></i>
+                    <span>विवाह जोडी</span>
+                </a>
+                <a href="/events/" class="{% if 'events' in request.path %}active{% endif %}">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>कार्यक्रम</span>
+                </a>
+                <a href="/about/" class="{% if 'about' in request.path %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i>
+                    <span>आमच्याबद्दल</span>
+                </a>
+                <a href="/contact/" class="{% if 'contact' in request.path %}active{% endif %}">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>संपर्क</span>
+                </a>
+            </nav>
+
+            <!-- Check if user is authenticated -->
+            {% if user.is_authenticated %}
+            <div class="user-profile">
+                <button class="user-btn">
+                    <div class="user-avatar">
+                        {{ user.first_name|slice:":1"|upper }}
+                    </div>
+                    <span>{{ user.first_name }}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="/profile/">
+                        <i class="fas fa-user"></i>
+                        <span>माझे प्रोफाईल</span>
+                    </a>
+                    <a href="/dashboard/">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>डॅशबोर्ड</span>
+                    </a>
+                    <a href="/messages/">
+                        <i class="fas fa-envelope"></i>
+                        <span>संदेश</span>
+                        <span class="badge">3</span>
+                    </a>
+                    <a href="/settings/">
+                        <i class="fas fa-cog"></i>
+                        <span>सेटिंग्ज</span>
+                    </a>
+                    <a href="/logout/">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>लॉगआउट</span>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="auth-buttons">
+                <a href="/login/" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>लॉगिन</span>
+                </a>
+                <a href="/register/" class="btn-register">
+                    <i class="fas fa-user-plus"></i>
+                    <span>नोंदणी करा</span>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<div class="content-wrapper">
+    {% block content %}{% endblock %}
+</div>
+
+<footer class="site-footer">
+    <div class="footer-background"></div>
+    
+    <div class="footer-container">
+        <!-- Logo and Description -->
+        <div class="footer-logo-section">
+            <a href="/" class="footer-logo">
+                <img src="{% static 'images/logo.png' %}" alt="समाज लोगो">
+                <div class="footer-logo-text">
+                    <span class="footer-logo-title">सोमवंशी आर्य क्षत्रिय</span>
+                    <span class="footer-logo-subtitle">विवाह जोडणी सेवा</span>
+                </div>
+            </a>
+            
+            <p class="footer-description">
+                सोमवंशी आर्य क्षत्रिय समाजासाठी विशेषतः तयार केलेली विवाह जोडणी सेवा. 
+                आमच्या विश्वासार्ह प्लॅटफॉर्मद्वारे योग्य जोडीदार शोधण्यात मदत करतो.
+            </p>
+            
+            <div class="footer-newsletter">
+                <h4 class="newsletter-title">नवीन अपडेट्स मिळवा</h4>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="ईमेल टाका" required>
+                    <button type="submit" class="newsletter-btn">नोंदवा</button>
+                </form>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>सुरक्षित</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-user-check"></i>
+                    <span>प्रमाणित</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>द्रुत दुवे</h3>
+            <ul class="footer-links">
+                <li><a href="/"><i class="fas fa-chevron-right"></i> मुख्यपृष्ठ</a></li>
+                <li><a href="/matrimonial/"><i class="fas fa-chevron-right"></i> जोडीदार शोधा</a></li>
+                <li><a href="/about/"><i class="fas fa-chevron-right"></i> आमच्याबद्दल</a></li>
+                <li><a href="/events/"><i class="fas fa-chevron-right"></i> कार्यक्रम</a></li>
+                <li><a href="/contact/"><i class="fas fa-chevron-right"></i> संपर्क</a></li>
+            </ul>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="footer-section">
+            <h3>संपर्क</h3>
+            <ul class="contact-info">
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>सोमवंशी आर्य क्षत्रिय भवन,<br> पुणे, महाराष्ट्र</span>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <span>+९१ ९८७६५ ४३२१०</span>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <span>info@somavanshi.com</span>
+                </li>
+                <li>
+                    <i class="fas fa-clock"></i>
+                    <span>सकाळी ९ - संध्याकाळी ६</span>
+                </li>
+            </ul>
+            
+            <div class="social-links">
+                <a href="#" class="social-icon" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-icon" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Important Links -->
+        <div class="footer-section">
+            <h3>महत्वाचे</h3>
+            <ul class="footer-links">
+                <li><a href="/register/"><i class="fas fa-user-plus"></i> नोंदणी</a></li>
+                <li><a href="/login/"><i class="fas fa-sign-in-alt"></i> लॉगिन</a></li>
+                <li><a href="/privacy/"><i class="fas fa-lock"></i> गोपनीयता</a></li>
+                <li><a href="/terms/"><i class="fas fa-file-alt"></i> अटी</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="copyright">
+            <p>&copy; २०२४ सोमवंशी आर्य क्षत्रिय समाज. सर्व हक्क राखीव.</p>
+            <p style="margin-top: 5px; font-size: 13px; color: #888;">स्वच्छ संसार - सुखी कुटुंब</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="{% static 'js/toast.js' %}"></script>
+
+<script>
+    // Mobile menu toggle functionality (previous code remains)
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMain = document.getElementById('navMain');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileToggleIcon = mobileToggle.querySelector('i');
+        
+        mobileToggle.addEventListener('click', function() {
+            navMain.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            
+            if (navMain.classList.contains('active')) {
+                mobileToggleIcon.className = 'fas fa-times';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileToggleIcon.className = 'fas fa-bars';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            navMain.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            mobileToggleIcon.className = 'fas fa-bars';
+            document.body.style.overflow = '';
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-links a, .auth-buttons a, .user-btn');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 992) {
+                    navMain.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    mobileToggleIcon.className = 'fas fa-bars';
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('.newsletter-input').value;
+                
+                // Simulate successful subscription
+                showToast('तुमची नोंदणी यशस्वी! धन्यवाद.', 'success');
+                this.querySelector('.newsletter-input').value = '';
+            });
+        }
+        
+        // Toast function
+        function showToast(message, type) {
+            if (typeof showCustomToast === 'function') {
+                showCustomToast(message, type);
+            } else {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                document.getElementById('toast-container').appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+        }
+    });
+</script>
+
+<!-- PAGE-SPECIFIC JS -->
+{% block page_js %}{% endblock %}
+
+</body>
+</html>

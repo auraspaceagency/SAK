@@ -1,0 +1,949 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}प्रेमकथा लिहा | सोमवंशी आर्य क्षत्रिय समाज{% endblock %}
+
+{% block page_css %}
+<style>
+/* Romantic Profile Completion Page */
+.profile-page {
+    min-height: 100vh;
+    padding: 100px 0 60px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fffaf0 0%, #fff5f5 100%);
+}
+
+/* Decorative Elements */
+.romantic-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=20');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.03;
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: #f6ad55;
+    opacity: 0.2;
+    font-size: 24px;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Hero Section */
+.profile-hero {
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 40px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(112, 36, 89, 0.1), rgba(198, 48, 48, 0.08));
+    border-radius: 20px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-family: 'Shivaji01', serif;
+    color: #702459;
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-subtitle {
+    font-family: 'Shivaji02', sans-serif;
+    color: #f6ad55;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Profile Form Container */
+.profile-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-form-box {
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(112, 36, 89, 0.1);
+    padding: 50px;
+    position: relative;
+    border: 1px solid #fed7e2;
+    overflow: hidden;
+}
+
+.profile-form-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(to right, #f6ad55, #c53030);
+}
+
+/* Form Sections */
+.form-section-romantic {
+    margin-bottom: 60px;
+    padding: 40px;
+    background: linear-gradient(145deg, rgba(254, 215, 226, 0.1), rgba(246, 173, 85, 0.05));
+    border-radius: 20px;
+    border: 1px solid rgba(246, 173, 85, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-section-romantic::after {
+    content: '🪷';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 20px;
+    color: #c53030;
+    font-size: 24px;
+    z-index: 2;
+}
+
+.section-header-romantic {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.section-title-romantic {
+    font-family: 'Shivaji01', serif;
+    color: #702459;
+    font-size: 32px;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title-romantic::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(to right, #f6ad55, #c53030);
+}
+
+.section-icon {
+    font-size: 28px;
+    color: #f6ad55;
+    margin-bottom: 15px;
+}
+
+/* Form Grid Layout */
+.form-grid-romantic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Form Groups */
+.form-group-romantic {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group-romantic label {
+    display: block;
+    font-family: 'Shivaji02', sans-serif;
+    color: #702459;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    padding-left: 10px;
+    position: relative;
+}
+
+.form-group-romantic label::before {
+    content: '🌸';
+    position: absolute;
+    left: -15px;
+    top: 0;
+    font-size: 14px;
+}
+
+/* Form Inputs */
+.form-input-romantic {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #fed7e2;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Shivaji02', sans-serif;
+    color: #555;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-input-romantic:focus {
+    outline: none;
+    border-color: #f6ad55;
+    box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+    transform: translateY(-2px);
+}
+
+.form-input-romantic::placeholder {
+    color: #bdc3c7;
+}
+
+/* Select Styling */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f6ad55;
+    pointer-events: none;
+}
+
+.form-input-romantic[type="date"]::-webkit-calendar-picker-indicator {
+    color: #f6ad55;
+    opacity: 0.7;
+}
+
+/* Textarea */
+.form-textarea-romantic {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #fed7e2;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Shivaji02', sans-serif;
+    color: #555;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    resize: vertical;
+    min-height: 120px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-textarea-romantic:focus {
+    outline: none;
+    border-color: #f6ad55;
+    box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+}
+
+/* File Upload Styling */
+.file-upload-romantic {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.file-upload-label {
+    background: linear-gradient(135deg, #f6ad55, #fbbf24);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Shivaji02', sans-serif;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(246, 173, 85, 0.3);
+    border: none;
+}
+
+.file-upload-label:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(246, 173, 85, 0.4);
+    background: linear-gradient(135deg, #fbbf24, #f6ad55);
+}
+
+.file-upload-label i {
+    font-size: 20px;
+}
+
+.file-upload-romantic input[type="file"] {
+    display: none;
+}
+
+.file-name-display {
+    font-family: 'Shivaji02', sans-serif;
+    color: #702459;
+    padding: 12px 20px;
+    background: rgba(254, 215, 226, 0.3);
+    border-radius: 10px;
+    flex-grow: 1;
+    border: 2px dashed #fed7e2;
+    transition: all 0.3s ease;
+}
+
+.file-name-display.has-file {
+    background: rgba(112, 36, 89, 0.05);
+    border-color: #f6ad55;
+    color: #c53030;
+}
+
+/* Radio and Checkbox Styling */
+.radio-group {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: 'Shivaji02', sans-serif;
+    color: #555;
+    padding: 10px 20px;
+    background: rgba(254, 215, 226, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.radio-label:hover {
+    background: rgba(246, 173, 85, 0.1);
+    transform: translateY(-2px);
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f6ad55;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: #f6ad55;
+    border-radius: 50%;
+}
+
+/* Submit Button */
+.submit-section {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 2px solid rgba(254, 215, 226, 0.5);
+    position: relative;
+}
+
+.submit-section::before {
+    content: '💕';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    background: white;
+    padding: 0 20px;
+}
+
+.submit-btn-romantic {
+    background: linear-gradient(135deg, #702459, #c53030);
+    color: white;
+    border: none;
+    padding: 20px 60px;
+    font-size: 22px;
+    font-family: 'Shivaji01', serif;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 15px 35px rgba(112, 36, 89, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn-romantic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.submit-btn-romantic:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(112, 36, 89, 0.4);
+}
+
+.submit-btn-romantic:hover::before {
+    left: 100%;
+}
+
+.submit-btn-romantic i {
+    font-size: 24px;
+}
+
+/* Form Helper Text */
+.form-helper {
+    font-family: 'Shivaji02', sans-serif;
+    color: #f6ad55;
+    font-size: 14px;
+    margin-top: 8px;
+    padding-left: 10px;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .profile-form-box {
+        padding: 30px;
+    }
+    
+    .form-section-romantic {
+        padding: 30px;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .section-title-romantic {
+        font-size: 28px;
+    }
+    
+    .form-grid-romantic {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-page {
+        padding: 80px 0 40px;
+    }
+    
+    .profile-hero {
+        height: 250px;
+    }
+    
+    .hero-title {
+        font-size: 30px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .file-upload-romantic {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .submit-btn-romantic {
+        padding: 18px 40px;
+        font-size: 18px;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-container {
+        padding: 0 15px;
+    }
+    
+    .profile-form-box {
+        padding: 20px;
+    }
+    
+    .form-section-romantic {
+        padding: 20px;
+    }
+    
+    .hero-title {
+        font-size: 24px;
+    }
+    
+    .section-title-romantic {
+        font-size: 22px;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Animation for form sections */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section-romantic {
+    animation: fadeInUp 0.6s ease-out;
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+    <!-- Background Elements -->
+    <div class="romantic-bg"></div>
+    
+    <div class="floating-hearts" id="floatingHearts">
+        <!-- Hearts will be added by JavaScript -->
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="profile-hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">आपली प्रेमकथा लिहा</h1>
+            <p class="hero-subtitle">सोमवंशी समाजातील योग्य जोडीदारासोबत जीवनाची सुरुवात</p>
+        </div>
+    </div>
+    
+    <!-- Profile Form -->
+    <div class="profile-container">
+        <div class="profile-form-box">
+            <form method="post" enctype="multipart/form-data" id="romanticProfileForm">
+                {% csrf_token %}
+                
+                <!-- Personal Information Section -->
+                <div class="form-section-romantic" style="animation-delay: 0.1s">
+                    <div class="section-header-romantic">
+                        <div class="section-icon">
+                            <i class="fas fa-user-heart"></i>
+                        </div>
+                        <h2 class="section-title-romantic">वैयक्तिक माहिती</h2>
+                        <p class="form-helper">आपल्या व्यक्तिमत्त्वाचे सुंदर चित्र रंगवा</p>
+                    </div>
+                    
+                    <div class="form-grid-romantic">
+                        <div class="form-group-romantic">
+                            <label for="full_name">पूर्ण नाव</label>
+                            <input type="text" id="full_name" name="full_name" class="form-input-romantic" placeholder="आपले संपूर्ण नाव" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="birth_date">जन्म तारीख</label>
+                            <input type="date" id="birth_date" name="birth_date" class="form-input-romantic" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="birth_time">जन्म वेळ</label>
+                            <input type="text" id="birth_time" name="birth_time" class="form-input-romantic" placeholder="उदा. 5:34 AM" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="birth_place">जन्म स्थळ</label>
+                            <input type="text" id="birth_place" name="birth_place" class="form-input-romantic" placeholder="जन्म गाव/शहर" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="height">उंची</label>
+                            <input type="text" id="height" name="height" class="form-input-romantic" placeholder="उदा. 5 फुट 7 इंच" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="weight">वजन</label>
+                            <input type="number" id="weight" name="weight" class="form-input-romantic" placeholder="किलोग्रॅम" min="30" max="200">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Family & Background Section -->
+                <div class="form-section-romantic" style="animation-delay: 0.2s">
+                    <div class="section-header-romantic">
+                        <div class="section-icon">
+                            <i class="fas fa-home-heart"></i>
+                        </div>
+                        <h2 class="section-title-romantic">कुटुंब आणि पार्श्वभूमी</h2>
+                        <p class="form-helper">आपल्या सुंदर संस्कारांचे दर्शन घडवा</p>
+                    </div>
+                    
+                    <div class="form-grid-romantic">
+                        <div class="form-group-romantic">
+                            <label for="gotra">गोत्र</label>
+                            <input type="text" id="gotra" name="gotra" class="form-input-romantic" placeholder="आपले गोत्र" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="varna">वर्ण</label>
+                            <select id="varna" name="varna" class="form-input-romantic" required>
+                                <option value="">निवडा</option>
+                                <option value="ब्राह्मण">ब्राह्मण</option>
+                                <option value="क्षत्रिय">क्षत्रिय</option>
+                                <option value="वैश्य">वैश्य</option>
+                                <option value="शूद्र">शूद्र</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="father_name">वडिलांचे नाव</label>
+                            <input type="text" id="father_name" name="father_name" class="form-input-romantic" placeholder="पित्यांचे नाव" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="father_occupation">वडिलांचा व्यवसाय</label>
+                            <input type="text" id="father_occupation" name="father_occupation" class="form-input-romantic" placeholder="पित्यांचा व्यवसाय">
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="mother_name">आईचे नाव</label>
+                            <input type="text" id="mother_name" name="mother_name" class="form-input-romantic" placeholder="आईचे नाव" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label>भावंडे</label>
+                            <div class="form-grid-romantic" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <input type="number" name="sisters" class="form-input-romantic" placeholder="बहिणींची संख्या" min="0" value="0">
+                                <input type="number" name="brothers" class="form-input-romantic" placeholder="भावांची संख्या" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Education & Career Section -->
+                <div class="form-section-romantic" style="animation-delay: 0.3s">
+                    <div class="section-header-romantic">
+                        <div class="section-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="section-title-romantic">शिक्षण आणि करिअर</h2>
+                        <p class="form-helper">आपल्या उपलब्धींचा गौरव करा</p>
+                    </div>
+                    
+                    <div class="form-grid-romantic">
+                        <div class="form-group-romantic">
+                            <label for="education">शिक्षण</label>
+                            <input type="text" id="education" name="education" class="form-input-romantic" placeholder="शैक्षणिक पात्रता" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="occupation">नोकरी/व्यवसाय</label>
+                            <input type="text" id="occupation" name="occupation" class="form-input-romantic" placeholder="व्यवसायाचे प्रकार" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="income">वेतन/उत्पन्न</label>
+                            <input type="text" id="income" name="income" class="form-input-romantic" placeholder="मासिक उत्पन्न" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact & Additional Information -->
+                <div class="form-section-romantic" style="animation-delay: 0.4s">
+                    <div class="section-header-romantic">
+                        <div class="section-icon">
+                            <i class="fas fa-heart-circle-plus"></i>
+                        </div>
+                        <h2 class="section-title-romantic">संपर्क आणि अतिरिक्त माहिती</h2>
+                        <p class="form-helper">आपल्याशी जोडणी साधण्यासाठी</p>
+                    </div>
+                    
+                    <div class="form-grid-romantic">
+                        <div class="form-group-romantic">
+                            <label for="mobile">मोबाइल नंबर</label>
+                            <input type="tel" id="mobile" name="mobile" class="form-input-romantic" placeholder="10 अंकी मोबाइल नंबर" pattern="[0-9]{10}" required>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="relative_mobile">नातेसंबंधी मोबाइल</label>
+                            <input type="tel" id="relative_mobile" name="relative_mobile" class="form-input-romantic" placeholder="नातेसंबंधीचा मोबाइल" pattern="[0-9]{10}">
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="address">पत्ता</label>
+                            <textarea id="address" name="address" class="form-textarea-romantic" placeholder="संपूर्ण पत्ता" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="blood_group">रक्त गट</label>
+                            <select id="blood_group" name="blood_group" class="form-input-romantic">
+                                <option value="">निवडा</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="marital_status">नातेसंबंध</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="marital_status" value="अविवाहित" required>
+                                    <span class="radio-custom"></span>
+                                    अविवाहित
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="marital_status" value="विवाहित">
+                                    <span class="radio-custom"></span>
+                                    विवाहित
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="marital_status" value="विधवा/विधुर">
+                                    <span class="radio-custom"></span>
+                                    विधवा/विधुर
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label for="expectations">वैवाहिक अपेक्षा</label>
+                            <textarea id="expectations" name="expectations" class="form-textarea-romantic" placeholder="आपल्या आदर्श जोडीदाराचे गुण आणि अपेक्षा..." rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-group-romantic">
+                            <label>प्रोफाइल फोटो</label>
+                            <div class="file-upload-romantic">
+                                <label class="file-upload-label">
+                                    <i class="fas fa-camera"></i> फोटो निवडा
+                                    <input type="file" name="profile_photo" accept="image/*" id="profilePhoto">
+                                </label>
+                                <div class="file-name-display" id="fileNameDisplay">
+                                    कोणताही फोटो निवडलेला नाही
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn-romantic">
+                        <i class="fas fa-heart"></i> माझी प्रेमकथा सुरू करा
+                    </button>
+                    <p class="form-helper" style="margin-top: 20px; color: #702459;">
+                        "प्रत्येक प्रेमकथा एका स्वप्नापासून सुरू होते, आजच आपले स्वप्न साकार करा"
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Create floating hearts
+    const floatingHearts = document.getElementById('floatingHearts');
+    for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+        heart.style.opacity = 0.1 + Math.random() * 0.2;
+        floatingHearts.appendChild(heart);
+    }
+    
+    // File upload display
+    const profilePhotoInput = document.getElementById('profilePhoto');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    
+    if (profilePhotoInput && fileNameDisplay) {
+        profilePhotoInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                fileNameDisplay.textContent = this.files[0].name;
+                fileNameDisplay.classList.add('has-file');
+            } else {
+                fileNameDisplay.textContent = 'कोणताही फोटो निवडलेला नाही';
+                fileNameDisplay.classList.remove('has-file');
+            }
+        });
+    }
+    
+    // Form validation with romantic messages
+    const form = document.getElementById('romanticProfileForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Validate mobile number
+            const mobileInput = form.querySelector('input[name="mobile"]');
+            if (mobileInput && mobileInput.value && !/^\d{10}$/.test(mobileInput.value)) {
+                showRomanticAlert('कृपया 10 अंकी मोबाइल नंबर प्रविष्ट करा', 'warning');
+                mobileInput.focus();
+                e.preventDefault();
+                return false;
+            }
+            
+            // Validate date of birth (must be at least 18 years old)
+            const birthDateInput = form.querySelector('input[name="birth_date"]');
+            if (birthDateInput && birthDateInput.value) {
+                const birthDate = new Date(birthDateInput.value);
+                const today = new Date();
+                const minAgeDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+                
+                if (birthDate > minAgeDate) {
+                    showRomanticAlert('विवाहासाठी किमान 18 वर्षे वयाचे असणे आवश्यक आहे', 'warning');
+                    birthDateInput.focus();
+                    e.preventDefault();
+                    return false;
+                }
+            }
+            
+            // Validate profile photo
+            if (!profilePhotoInput.files.length) {
+                const proceed = confirm('तुम्ही प्रोफाइल फोटो निवडला नाही. प्रोफाइल फोटोशिवाय पुढे जावे का?');
+                if (!proceed) {
+                    profilePhotoInput.focus();
+                    e.preventDefault();
+                    return false;
+                }
+            }
+            
+            // If all validations pass, show success message
+            showRomanticAlert('तुमची माहिती जतन करण्यात येत आहे... स्वप्न साकार होण्याची तयारी करा!', 'success');
+            return true;
+        });
+    }
+    
+    // Add romantic focus effects
+    const formInputs = form.querySelectorAll('.form-input-romantic, .form-textarea-romantic');
+    formInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateY(-5px)';
+            this.parentElement.style.transition = 'transform 0.3s ease';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Helper function for romantic alerts
+    function showRomanticAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.textContent = message;
+        alertDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 30px;
+            background: ${type === 'success' ? 'linear-gradient(135deg, #702459, #c53030)' : '#f6ad55'};
+            color: white;
+            border-radius: 15px;
+            font-family: 'Shivaji02', sans-serif;
+            font-size: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+            border-left: 5px solid ${type === 'success' ? '#f6ad55' : '#c53030'};
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(() => {
+            alertDiv.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => {
+                document.body.removeChild(alertDiv);
+            }, 300);
+        }, 3000);
+        
+        // Add animation keyframes
+        if (!document.querySelector('#alertAnimations')) {
+            const style = document.createElement('style');
+            style.id = 'alertAnimations';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+    
+    // Set max date for birth date (must be at least 18 years old)
+    const birthDateInput = form.querySelector('input[name="birth_date"]');
+    if (birthDateInput) {
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        birthDateInput.max = maxDate.toISOString().split('T')[0];
+    }
+});
+</script>
+{% endblock %}
